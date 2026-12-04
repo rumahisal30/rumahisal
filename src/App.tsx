@@ -9,6 +9,10 @@ import { FavoritesPage } from './pages/FavoritesPage';
 import { HomePage } from './pages/HomePage';
 import { ListingDetailPage } from './pages/ListingDetailPage';
 import { ListingsPage } from './pages/ListingsPage';
+import { SurveyPage } from './pages/SurveyPage';
+import { QuizPage } from './pages/QuizPage';
+import { AffordabilityPage } from './pages/AffordabilityPage';
+import { ComparePage } from './pages/ComparePage';
 import { PrivacyPage } from './pages/PrivacyPage';
 
 function ScrollToTop() {
@@ -24,7 +28,7 @@ export default function App() {
     <AppProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+        <div className="min-h-screen flex flex-col bg-cream text-slate-900">
           <Header />
           <main className="flex-1">
             <Routes>
@@ -53,6 +57,10 @@ export default function App() {
                 element={<ListingsPage forcedListingType="Disewa" />}
               />
 
+              <Route path="/survey" element={<SurveyPage />} />
+              <Route path="/kuis" element={<QuizPage />} />
+              <Route path="/mampu" element={<AffordabilityPage />} />
+              <Route path="/bandingkan" element={<ComparePage />} />
               <Route path="/favorit" element={<FavoritesPage />} />
               <Route path="/privasi" element={<PrivacyPage />} />
               <Route path="/admin" element={<AdminPage />} />

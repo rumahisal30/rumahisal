@@ -28,7 +28,7 @@ export function Header() {
         {/* Zone 1: Single-element Brand Wordmark */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 text-lg md:text-xl font-extrabold tracking-tight text-[#0F2942] whitespace-nowrap shrink-0"
+          className="flex items-center gap-2.5 text-lg md:text-xl font-extrabold tracking-tight text-forest whitespace-nowrap shrink-0"
         >
           {siteSettings.logo_url ? (
             <>
@@ -57,8 +57,8 @@ export function Header() {
             to="/properti"
             className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
               isActive('/properti')
-                ? 'text-[#0F2942] border-[#EA580C] font-semibold'
-                : 'border-transparent hover:text-[#0F2942]'
+                ? 'text-forest border-clay font-semibold'
+                : 'border-transparent hover:text-forest'
             }`}
           >
             {t.nav.listings}
@@ -67,8 +67,8 @@ export function Header() {
             to="/dijual"
             className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
               isActive('/dijual')
-                ? 'text-[#0F2942] border-[#EA580C] font-semibold'
-                : 'border-transparent hover:text-[#0F2942]'
+                ? 'text-forest border-clay font-semibold'
+                : 'border-transparent hover:text-forest'
             }`}
           >
             {t.nav.forSale}
@@ -77,23 +77,33 @@ export function Header() {
             to="/disewa"
             className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
               isActive('/disewa')
-                ? 'text-[#0F2942] border-[#EA580C] font-semibold'
-                : 'border-transparent hover:text-[#0F2942]'
+                ? 'text-forest border-clay font-semibold'
+                : 'border-transparent hover:text-forest'
             }`}
           >
             {t.nav.forRent}
           </Link>
           <Link
+            to="/survey"
+            className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
+              isActive('/survey')
+                ? 'text-forest border-clay font-semibold'
+                : 'border-transparent hover:text-forest'
+            }`}
+          >
+            Survey
+          </Link>
+          <Link
             to="/favorit"
             className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
               isActive('/favorit')
-                ? 'text-[#0F2942] border-[#EA580C] font-semibold'
-                : 'border-transparent hover:text-[#0F2942]'
+                ? 'text-forest border-clay font-semibold'
+                : 'border-transparent hover:text-forest'
             }`}
           >
             {t.nav.favorites}
             {favorites.length > 0 ? (
-              <span className="ml-1.5 text-xs font-mono-num text-[#EA580C]">
+              <span className="ml-1.5 text-xs font-mono-num text-clay">
                 ({favorites.length})
               </span>
             ) : null}
@@ -106,7 +116,7 @@ export function Header() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-[#EA580C] hover:bg-[#C2410C] rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-clay hover:bg-clay-dark rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             {t.nav.contact}
           </a>
@@ -115,7 +125,7 @@ export function Header() {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
-            className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-[#0F2942] rounded-lg hover:bg-slate-100"
+            className="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-forest rounded-lg hover:bg-slate-100"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -147,12 +157,19 @@ export function Header() {
             {t.nav.forRent}
           </Link>
           <Link
+            to="/survey"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50"
+          >
+            Survey bareng Isal
+          </Link>
+          <Link
             to="/favorit"
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center justify-between min-h-[44px] px-3 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50"
           >
             <span>{t.nav.favorites}</span>
-            <span className="font-mono-num text-xs text-[#EA580C]">{favorites.length}</span>
+            <span className="font-mono-num text-xs text-clay">{favorites.length}</span>
           </Link>
           <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-3">
             <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-lg">
@@ -160,7 +177,7 @@ export function Header() {
                 type="button"
                 onClick={() => setLang('id')}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md ${
-                  lang === 'id' ? 'bg-white text-[#0F2942] shadow-sm' : 'text-slate-600'
+                  lang === 'id' ? 'bg-white text-forest shadow-sm' : 'text-slate-600'
                 }`}
               >
                 ID
@@ -169,7 +186,7 @@ export function Header() {
                 type="button"
                 onClick={() => setLang('en')}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md ${
-                  lang === 'en' ? 'bg-white text-[#0F2942] shadow-sm' : 'text-slate-600'
+                  lang === 'en' ? 'bg-white text-forest shadow-sm' : 'text-slate-600'
                 }`}
               >
                 EN
@@ -180,7 +197,7 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex-1 min-h-[44px] inline-flex items-center justify-center px-4 text-xs font-semibold text-white bg-[#EA580C] rounded-lg"
+              className="flex-1 min-h-[44px] inline-flex items-center justify-center px-4 text-xs font-semibold text-white bg-clay rounded-lg"
             >
               {t.nav.contact}
             </a>

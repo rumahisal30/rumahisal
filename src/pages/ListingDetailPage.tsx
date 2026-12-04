@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { VirtualStaging } from '../components/VirtualStaging';
+import { IsalNotesCard, IsalPhoto } from '../components/IsalHotspots';
 import { Link, useParams } from 'react-router-dom';
 import QRCode from 'qrcode';
 import {
@@ -155,7 +157,7 @@ export function ListingDetailPage() {
   if (!listing) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center space-y-4">
-        <h1 className="text-2xl font-bold text-[#0F2942]">
+        <h1 className="text-2xl font-bold text-forest">
           {lang === 'id' ? 'Properti tidak ditemukan' : 'Property not found'}
         </h1>
         <p className="text-sm text-slate-600">
@@ -165,7 +167,7 @@ export function ListingDetailPage() {
         </p>
         <Link
           to="/properti"
-          className="inline-flex items-center justify-center min-h-[44px] px-5 bg-[#EA580C] text-white text-sm font-semibold rounded-lg"
+          className="inline-flex items-center justify-center min-h-[44px] px-5 bg-clay text-white text-sm font-semibold rounded-lg"
         >
           {t.detail.backToListings}
         </Link>
@@ -197,6 +199,7 @@ export function ListingDetailPage() {
 
   const phoneHref = `tel:${siteSettings.phone_number.replace(/\s+/g, '')}`;
   const youtubeEmbed = extractYouTubeEmbedUrl(listing.youtube_url);
+  const stagingScenes = (listing.staging_scenes ?? []).filter((s) => s.items?.length > 0);
 
   const handleShare = async () => {
     if (navigator.share) {
@@ -269,7 +272,7 @@ export function ListingDetailPage() {
         <div className="no-print flex items-center justify-between gap-4 mb-5">
           <Link
             to="/properti"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#0F2942] min-h-[44px]"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-forest min-h-[44px]"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>{t.detail.backToListings}</span>
@@ -281,7 +284,7 @@ export function ListingDetailPage() {
               onClick={() => toggleFavorite(listing.id)}
               className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 hover:border-slate-300"
             >
-              <Heart className={`w-4 h-4 ${saved ? 'fill-[#EA580C] text-[#EA580C]' : ''}`} />
+              <Heart className={`w-4 h-4 ${saved ? 'fill-clay text-clay' : ''}`} />
               <span>{saved ? t.detail.saved : t.detail.save}</span>
             </button>
           </div>
@@ -289,21 +292,17 @@ export function ListingDetailPage() {
 
         {/* Photo Gallery */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 mb-8">
-          <button
-            type="button"
-            onClick={() => setLightboxOpen(true)}
-            className="lg:col-span-8 relative aspect-[16/10] bg-slate-200 rounded-2xl overflow-hidden group cursor-pointer text-left"
-          >
-            <img
+          <div className="lg:col-span-8">
+            <IsalPhoto
+              key={activePhotoIndex}
               src={photos[activePhotoIndex]}
               alt={`${listing.title} - foto ${activePhotoIndex + 1}`}
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              index={activePhotoIndex}
+              total={photos.length}
+              notes={listing.isal_notes}
+              onExpand={() => setLightboxOpen(true)}
             />
-            <span className="absolute bottom-3 right-3 bg-black/70 text-white text-xs font-mono-num px-3 py-1.5 rounded-lg">
-              {activePhotoIndex + 1} / {photos.length}
-            </span>
-          </button>
+          </div>
 
           {photos.length > 1 && (
             <div className="lg:col-span-4 grid grid-cols-4 lg:grid-cols-2 gap-2.5 content-start">
@@ -317,7 +316,7 @@ export function ListingDetailPage() {
                   }}
                   className={`relative aspect-[4/3] rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
                     activePhotoIndex === idx
-                      ? 'border-[#EA580C]'
+                      ? 'border-clay'
                       : 'border-transparent opacity-80 hover:opacity-100'
                   }`}
                 >
@@ -339,6 +338,19 @@ export function ListingDetailPage() {
           )}
         </div>
 
+        {listing.isal_notes && <IsalNotesCard notes={listing.isal_notes} />}
+        {stagingScenes.length > 0 && (
+          <VirtualStaging key={listing.id} scenes={stagingScenes} title={listing.title} />
+        )}
+        <div className="mb-8 flex flex-wrap gap-3">
+          <Link to={`/survey?rumah=${encodeURIComponent(listing.slug)}`} className="inline-flex items-center min-h-[46px] px-5 bg-clay hover:bg-clay-dark text-white text-sm font-bold rounded-full">
+            Survey rumah ini bareng Isal
+          </Link>
+          <Link to={`/bandingkan?s=${encodeURIComponent(listing.slug)}`} className="inline-flex items-center min-h-[46px] px-5 border border-forest/30 text-forest text-sm font-semibold rounded-full hover:bg-forest/5">
+            Bandingkan dengan rumah lain
+          </Link>
+        </div>
+
         {/* Main 2-column Detail Content */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Content */}
@@ -347,7 +359,7 @@ export function ListingDetailPage() {
             <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-3">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
-                  <span className="text-[#EA580C]">{listing.listing_type}</span>
+                  <span className="text-clay">{listing.listing_type}</span>
                   <span aria-hidden="true">·</span>
                   <span>{listing.property_type}</span>
                   <span aria-hidden="true">·</span>
@@ -396,19 +408,19 @@ export function ListingDetailPage() {
                 </div>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F2942] leading-snug">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-forest leading-snug">
                 {listing.title}
               </h1>
 
               <div className="flex items-start gap-2 text-sm text-slate-600">
-                <MapPin className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-clay shrink-0 mt-0.5" />
                 <span>
                   {listing.address || `${listing.district}, ${listing.city}, ${listing.province}`}
                 </span>
               </div>
 
               <div className="pt-3 border-t border-slate-100 flex flex-wrap items-baseline gap-3">
-                <span className="text-2xl sm:text-3xl font-extrabold text-[#0F2942] font-mono-num">
+                <span className="text-2xl sm:text-3xl font-extrabold text-forest font-mono-num">
                   {formatIDRCompact(listing.price, listing.rent_period)}
                 </span>
                 <span className="text-xs text-slate-500 font-mono-num">
@@ -420,12 +432,12 @@ export function ListingDetailPage() {
 
             {/* Specs */}
             <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
-              <h2 className="text-lg font-bold text-[#0F2942] mb-4">{t.detail.specs}</h2>
+              <h2 className="text-lg font-bold text-forest mb-4">{t.detail.specs}</h2>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 {specs.map((spec) => (
                   <div key={spec.label} className="py-2 border-b border-slate-100">
                     <div className="text-xs text-slate-500">{spec.label}</div>
-                    <div className="text-sm font-bold text-[#0F2942] font-mono-num mt-0.5">
+                    <div className="text-sm font-bold text-forest font-mono-num mt-0.5">
                       {spec.value}
                     </div>
                   </div>
@@ -435,7 +447,7 @@ export function ListingDetailPage() {
 
             {/* Description */}
             <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-3">
-              <h2 className="text-lg font-bold text-[#0F2942]">{t.detail.description}</h2>
+              <h2 className="text-lg font-bold text-forest">{t.detail.description}</h2>
               <div className="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line">
                 {listing.description}
               </div>
@@ -444,14 +456,14 @@ export function ListingDetailPage() {
             {/* Facilities */}
             {listing.facilities?.length > 0 && (
               <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4">
-                <h2 className="text-lg font-bold text-[#0F2942]">{t.detail.facilities}</h2>
+                <h2 className="text-lg font-bold text-forest">{t.detail.facilities}</h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {listing.facilities.map((fac) => (
                     <div
                       key={fac}
                       className="flex items-center gap-2 text-sm text-slate-700"
                     >
-                      <Check className="w-4 h-4 text-[#EA580C] shrink-0" />
+                      <Check className="w-4 h-4 text-clay shrink-0" />
                       <span>{fac}</span>
                     </div>
                   ))}
@@ -462,7 +474,7 @@ export function ListingDetailPage() {
             {/* Video Tour */}
             {youtubeEmbed && (
               <section className="no-print bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4">
-                <h2 className="text-lg font-bold text-[#0F2942]">{t.detail.videoTour}</h2>
+                <h2 className="text-lg font-bold text-forest">{t.detail.videoTour}</h2>
                 <div className="aspect-video rounded-xl overflow-hidden bg-slate-900">
                   <iframe
                     src={youtubeEmbed}
@@ -479,7 +491,7 @@ export function ListingDetailPage() {
             {typeof listing.latitude === 'number' && typeof listing.longitude === 'number' && (
               <section className="no-print bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4">
                 <div className="flex items-center justify-between gap-4">
-                  <h2 className="text-lg font-bold text-[#0F2942]">{t.detail.locationMap}</h2>
+                  <h2 className="text-lg font-bold text-forest">{t.detail.locationMap}</h2>
                   <span className="text-xs text-slate-500">
                     {listing.district ? `${listing.district}, ` : ''}
                     {listing.city}
@@ -504,7 +516,7 @@ export function ListingDetailPage() {
                 <div className="text-xs text-slate-500 font-medium">
                   {siteSettings.site_name}
                 </div>
-                <div className="text-2xl font-extrabold text-[#0F2942] font-mono-num mt-1">
+                <div className="text-2xl font-extrabold text-forest font-mono-num mt-1">
                   {formatIDRCompact(listing.price, listing.rent_period)}
                 </div>
                 <p className="text-xs text-slate-500 mt-1">
@@ -519,14 +531,14 @@ export function ListingDetailPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => void trackWhatsAppClick(listing.slug)}
-                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold rounded-xl transition-colors"
+                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 bg-clay hover:bg-clay-dark text-white text-sm font-bold rounded-xl transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>{t.detail.chatWhatsApp}</span>
                 </a>
                 <a
                   href={phoneHref}
-                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 bg-[#0F2942] hover:bg-[#163A5F] text-white text-sm font-semibold rounded-xl transition-colors"
+                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 bg-forest hover:bg-[#163020] text-white text-sm font-semibold rounded-xl transition-colors"
                 >
                   <Phone className="w-4 h-4" />
                   <span>{t.detail.callPhone}</span>
@@ -543,7 +555,7 @@ export function ListingDetailPage() {
         {/* Similar Properties */}
         {similar.length > 0 && (
           <section className="no-print mt-14 pt-10 border-t border-slate-200">
-            <h2 className="text-2xl font-bold text-[#0F2942] mb-6">
+            <h2 className="text-2xl font-bold text-forest mb-6">
               {t.detail.similarProperties}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -560,7 +572,7 @@ export function ListingDetailPage() {
         <a
           href={phoneHref}
           aria-label={t.detail.callPhone}
-          className="min-h-[44px] px-4 inline-flex items-center justify-center gap-1.5 bg-[#0F2942] text-white text-xs font-semibold rounded-xl shrink-0"
+          className="min-h-[44px] px-4 inline-flex items-center justify-center gap-1.5 bg-forest text-white text-xs font-semibold rounded-xl shrink-0"
         >
           <Phone className="w-4 h-4" />
           <span>{lang === 'id' ? 'Telepon' : 'Call'}</span>
@@ -570,7 +582,7 @@ export function ListingDetailPage() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => void trackWhatsAppClick(listing.slug)}
-          className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 bg-[#EA580C] text-white text-sm font-bold rounded-xl"
+          className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 bg-clay text-white text-sm font-bold rounded-xl"
         >
           <MessageCircle className="w-4 h-4" />
           <span>{t.detail.chatWhatsApp}</span>
@@ -642,7 +654,7 @@ export function ListingDetailPage() {
                   type="button"
                   onClick={() => setActivePhotoIndex(idx)}
                   className={`w-16 h-12 rounded-md overflow-hidden border-2 shrink-0 ${
-                    idx === activePhotoIndex ? 'border-[#EA580C]' : 'border-transparent opacity-60'
+                    idx === activePhotoIndex ? 'border-clay' : 'border-transparent opacity-60'
                   }`}
                 >
                   <img
@@ -662,9 +674,9 @@ export function ListingDetailPage() {
     <div className="print-flyer print-only">
       {/* Page 1: flyer */}
       <div className="flyer-page">
-        <div className="flex items-center justify-between bg-[#0F2942] text-white px-5 py-3">
+        <div className="flex items-center justify-between bg-forest text-white px-5 py-3">
           <div className="text-xl font-extrabold tracking-tight">{siteSettings.site_name}</div>
-          <div className="text-xs font-semibold uppercase tracking-wider bg-[#EA580C] px-3 py-1 rounded">
+          <div className="text-xs font-semibold uppercase tracking-wider bg-clay px-3 py-1 rounded">
             {listing.listing_type} · {listing.property_type}
           </div>
         </div>
@@ -678,12 +690,12 @@ export function ListingDetailPage() {
         />
 
         <div className="px-5 pt-4 space-y-2">
-          <h1 className="text-2xl font-extrabold text-[#0F2942] leading-tight">{listing.title}</h1>
+          <h1 className="text-2xl font-extrabold text-forest leading-tight">{listing.title}</h1>
           <div className="text-sm text-slate-700">
             {listing.address || `${listing.district}, ${listing.city}, ${listing.province}`}
           </div>
           <div className="flex items-baseline gap-3">
-            <span className="text-3xl font-extrabold text-[#EA580C]">
+            <span className="text-3xl font-extrabold text-clay">
               {formatIDRCompact(listing.price, listing.rent_period)}
             </span>
             <span className="text-xs text-slate-500">
@@ -698,7 +710,7 @@ export function ListingDetailPage() {
             {specs.map((spec) => (
               <div key={spec.label} className="border border-slate-300 rounded px-2 py-1.5">
                 <div className="text-[10px] text-slate-500">{spec.label}</div>
-                <div className="text-sm font-bold text-[#0F2942]">{spec.value}</div>
+                <div className="text-sm font-bold text-forest">{spec.value}</div>
               </div>
             ))}
           </div>
@@ -706,7 +718,7 @@ export function ListingDetailPage() {
 
         {listing.description && (
           <div className="px-5 pt-3">
-            <div className="text-sm font-bold text-[#0F2942] mb-1">{t.detail.description}</div>
+            <div className="text-sm font-bold text-forest mb-1">{t.detail.description}</div>
             <div className="text-[12px] text-slate-800 leading-snug whitespace-pre-line">
               {listing.description}
             </div>
@@ -715,7 +727,7 @@ export function ListingDetailPage() {
 
         {listing.facilities?.length > 0 && (
           <div className="px-5 pt-3">
-            <div className="text-sm font-bold text-[#0F2942] mb-1">{t.detail.facilities}</div>
+            <div className="text-sm font-bold text-forest mb-1">{t.detail.facilities}</div>
             <div className="flex flex-wrap gap-1.5">
               {listing.facilities.map((fac) => (
                 <span
@@ -729,7 +741,7 @@ export function ListingDetailPage() {
           </div>
         )}
 
-        <div className="mx-5 mt-4 bg-[#0F2942] text-white rounded-lg px-4 py-3 flex items-center gap-4">
+        <div className="mx-5 mt-4 bg-forest text-white rounded-lg px-4 py-3 flex items-center gap-4">
           {qrDataUrl && (
             <div className="shrink-0 text-center">
               <img src={qrDataUrl} alt="QR" className="w-[28mm] h-[28mm] bg-white p-1 rounded" />
@@ -755,7 +767,7 @@ export function ListingDetailPage() {
       {/* Page 2+: remaining photos, 6 per page (2 columns x 3 rows) */}
       {galleryPages.map((pagePhotos, pageIdx) => (
         <div key={`flyer-gallery-${pageIdx}`} className="flyer-page">
-          <div className="flex items-center justify-between bg-[#0F2942] text-white px-5 py-2">
+          <div className="flex items-center justify-between bg-forest text-white px-5 py-2">
             <div className="text-sm font-bold">{siteSettings.site_name}</div>
             <div className="text-[11px] opacity-90">
               {lang === 'id' ? 'Galeri Foto' : 'Photo Gallery'} · {pageIdx + 1}/{galleryPages.length}

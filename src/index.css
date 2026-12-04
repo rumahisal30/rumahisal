@@ -1,6 +1,16 @@
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
 
+@theme {
+  --color-cream: #f6f0e4;
+  --color-forest: #1f3d2b;
+  --color-clay: #b5532f;
+  --color-clay-dark: #9a4224;
+  --color-clay-light: #e9a27f;
+  --color-sage: #5f7d63;
+  --font-display: "Fraunces", Georgia, serif;
+}
+
 @layer base {
   :root {
     --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -14,6 +24,12 @@
 
   h1, h2, h3, h4 {
     text-wrap: balance;
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 }
 
@@ -115,4 +131,20 @@
     color: inherit !important;
     text-decoration: none !important;
   }
+}
+
+
+/* Animasi furnitur "Coba tata sendiri": jatuh masuk, terangkat keluar */
+@keyframes stage-drop {
+  0% { opacity: 0; transform: translateY(calc(var(--fall, 300%) * -1)); }
+  14% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes stage-lift {
+  to { opacity: 0; transform: translateY(-36px); }
+}
+.stage-in { animation: stage-drop 0.9s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+.stage-out { animation: stage-lift 0.35s ease-in both; }
+@media (prefers-reduced-motion: reduce) {
+  .stage-in, .stage-out { animation-duration: 0.01s; }
 }

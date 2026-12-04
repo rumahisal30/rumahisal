@@ -245,10 +245,10 @@ export function AdminPage() {
       <div className="bg-slate-50 min-h-[calc(100vh-4rem)] py-12 px-4">
         <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
           <div className="space-y-1.5">
-            <div className="w-10 h-10 rounded-xl bg-[#0F2942] text-white flex items-center justify-center mb-3">
+            <div className="w-10 h-10 rounded-xl bg-forest text-white flex items-center justify-center mb-3">
               <Lock className="w-5 h-5" />
             </div>
-            <h1 className="text-xl font-extrabold text-[#0F2942]">Portal Admin Tunggal</h1>
+            <h1 className="text-xl font-extrabold text-forest">Portal Admin Tunggal</h1>
             <p className="text-xs text-slate-500">
               Masuk khusus pemilik situs untuk mengelola daftar properti dan pengaturan.
             </p>
@@ -257,7 +257,7 @@ export function AdminPage() {
           {!isSupabaseConfigured ? (
             <div className="space-y-4">
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-2 leading-relaxed">
-                <p className="font-bold text-[#0F2942]">
+                <p className="font-bold text-forest">
                   Konfigurasi Supabase Belum Terhubung
                 </p>
                 <p>
@@ -270,7 +270,7 @@ export function AdminPage() {
                   </li>
                   <li>
                     Tambahkan <span className="font-mono-num">VITE_SUPABASE_URL</span> dan{' '}
-                    <span className="font-mono-num">VITE_SUPABASE_ANON_KEY</span> di panel Secrets.
+                    <span className="font-mono-num">VITE_SUPABASE_ANON_KEY</span> di Environment Variables hosting, lalu build ulang.
                   </li>
                 </ol>
                 <button
@@ -282,7 +282,7 @@ export function AdminPage() {
                     setCopiedSqlNotice(true);
                     setTimeout(() => setCopiedSqlNotice(false), 2000);
                   }}
-                  className="inline-flex items-center gap-1.5 text-[#EA580C] font-semibold mt-1"
+                  className="inline-flex items-center gap-1.5 text-clay font-semibold mt-1"
                 >
                   {copiedSqlNotice ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copiedSqlNotice ? 'Catatan disalin' : 'Salin panduan lokasi schema.sql'}</span>
@@ -292,7 +292,7 @@ export function AdminPage() {
               <button
                 type="button"
                 onClick={() => setPreviewAdminMode(true)}
-                className="w-full min-h-[46px] bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold rounded-xl transition-colors"
+                className="w-full min-h-[46px] bg-clay hover:bg-clay-dark text-white text-sm font-bold rounded-xl transition-colors"
               >
                 Buka Preview Dashboard Admin
               </button>
@@ -322,7 +322,7 @@ export function AdminPage() {
               <button
                 type="submit"
                 disabled={loginLoading}
-                className="w-full min-h-[46px] bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold rounded-xl"
+                className="w-full min-h-[46px] bg-clay hover:bg-clay-dark text-white text-sm font-bold rounded-xl"
               >
                 {loginLoading ? 'Memverifikasi...' : 'Verifikasi 2FA'}
               </button>
@@ -363,7 +363,7 @@ export function AdminPage() {
               <button
                 type="submit"
                 disabled={loginLoading}
-                className="w-full min-h-[46px] bg-[#0F2942] hover:bg-[#163A5F] text-white text-sm font-bold rounded-xl transition-colors"
+                className="w-full min-h-[46px] bg-forest hover:bg-[#163020] text-white text-sm font-bold rounded-xl transition-colors"
               >
                 {loginLoading ? 'Memeriksa...' : 'Masuk ke Dashboard'}
               </button>
@@ -380,7 +380,7 @@ export function AdminPage() {
         {/* Top Admin Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
           <div>
-            <h1 className="text-2xl font-extrabold text-[#0F2942]">Dashboard Admin</h1>
+            <h1 className="text-2xl font-extrabold text-forest">Dashboard Admin</h1>
             <p className="text-xs text-slate-500 mt-0.5">
               {previewAdminMode
                 ? 'Mode Preview Lokal — perubahan tersimpan sementara hingga Supabase dihubungkan.'
@@ -395,7 +395,7 @@ export function AdminPage() {
                   setActiveTab('listings');
                   setCreatingNew(true);
                 }}
-                className="min-h-[44px] inline-flex items-center gap-1.5 px-4 bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs sm:text-sm font-bold rounded-xl transition-colors"
+                className="min-h-[44px] inline-flex items-center gap-1.5 px-4 bg-clay hover:bg-clay-dark text-white text-xs sm:text-sm font-bold rounded-xl transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 <span>Tambah Properti</span>
@@ -420,8 +420,8 @@ export function AdminPage() {
               onClick={() => setActiveTab('listings')}
               className={`min-h-[40px] inline-flex items-center gap-2 px-4 text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap ${
                 activeTab === 'listings'
-                  ? 'bg-[#0F2942] text-white'
-                  : 'text-slate-600 hover:text-[#0F2942]'
+                  ? 'bg-forest text-white'
+                  : 'text-slate-600 hover:text-forest'
               }`}
             >
               <Building2 className="w-4 h-4" />
@@ -432,8 +432,8 @@ export function AdminPage() {
               onClick={() => setActiveTab('stats')}
               className={`min-h-[40px] inline-flex items-center gap-2 px-4 text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap ${
                 activeTab === 'stats'
-                  ? 'bg-[#0F2942] text-white'
-                  : 'text-slate-600 hover:text-[#0F2942]'
+                  ? 'bg-forest text-white'
+                  : 'text-slate-600 hover:text-forest'
               }`}
             >
               <BarChart3 className="w-4 h-4" />
@@ -444,8 +444,8 @@ export function AdminPage() {
               onClick={() => setActiveTab('settings')}
               className={`min-h-[40px] inline-flex items-center gap-2 px-4 text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap ${
                 activeTab === 'settings'
-                  ? 'bg-[#0F2942] text-white'
-                  : 'text-slate-600 hover:text-[#0F2942]'
+                  ? 'bg-forest text-white'
+                  : 'text-slate-600 hover:text-forest'
               }`}
             >
               <Settings className="w-4 h-4" />
@@ -475,7 +475,7 @@ export function AdminPage() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="bg-white border border-slate-200 rounded-xl p-5">
                 <div className="text-xs text-slate-500">Total Listing</div>
-                <div className="text-2xl font-extrabold text-[#0F2942] font-mono-num mt-1">
+                <div className="text-2xl font-extrabold text-forest font-mono-num mt-1">
                   {stats.total}
                 </div>
               </div>
@@ -487,13 +487,13 @@ export function AdminPage() {
               </div>
               <div className="bg-white border border-slate-200 rounded-xl p-5">
                 <div className="text-xs text-slate-500">Total Views</div>
-                <div className="text-2xl font-extrabold text-[#0F2942] font-mono-num mt-1">
+                <div className="text-2xl font-extrabold text-forest font-mono-num mt-1">
                   {stats.totalViews.toLocaleString('id-ID')}
                 </div>
               </div>
               <div className="bg-white border border-slate-200 rounded-xl p-5">
                 <div className="text-xs text-slate-500">Klik WhatsApp</div>
-                <div className="text-2xl font-extrabold text-[#EA580C] font-mono-num mt-1">
+                <div className="text-2xl font-extrabold text-clay font-mono-num mt-1">
                   {stats.totalWhatsapp.toLocaleString('id-ID')}
                 </div>
               </div>
@@ -501,7 +501,7 @@ export function AdminPage() {
 
             <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
               <div className="px-5 py-4 border-b border-slate-200">
-                <h2 className="text-base font-bold text-[#0F2942]">
+                <h2 className="text-base font-bold text-forest">
                   Performa per Properti
                 </h2>
               </div>
@@ -521,16 +521,16 @@ export function AdminPage() {
                       .map((item) => (
                         <tr key={item.id} className="hover:bg-slate-50">
                           <td className="py-3 px-4">
-                            <div className="font-semibold text-[#0F2942] line-clamp-1">
+                            <div className="font-semibold text-forest line-clamp-1">
                               {item.title}
                             </div>
                             <div className="text-xs text-slate-500">{item.city}</div>
                           </td>
                           <td className="py-3 px-4 text-xs font-medium">{item.status}</td>
-                          <td className="py-3 px-4 text-right font-mono-num font-semibold text-[#0F2942]">
+                          <td className="py-3 px-4 text-right font-mono-num font-semibold text-forest">
                             {item.views_count}
                           </td>
-                          <td className="py-3 px-4 text-right font-mono-num font-semibold text-[#EA580C]">
+                          <td className="py-3 px-4 text-right font-mono-num font-semibold text-clay">
                             {item.whatsapp_clicks}
                           </td>
                         </tr>
@@ -551,7 +551,7 @@ export function AdminPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Cari judul, kota, atau kecamatan..."
-                  className="w-full min-h-[44px] pl-10 pr-3 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+                  className="w-full min-h-[44px] pl-10 pr-3 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest"
                 />
               </div>
               <select
@@ -577,7 +577,7 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setCreatingNew(true)}
-                  className="min-h-[44px] px-4 bg-[#EA580C] text-white text-xs font-bold rounded-lg"
+                  className="min-h-[44px] px-4 bg-clay text-white text-xs font-bold rounded-lg"
                 >
                   Tambah Properti Pertama
                 </button>
@@ -619,15 +619,15 @@ export function AdminPage() {
                           {item.featured ? (
                             <>
                               <span aria-hidden="true">·</span>
-                              <span className="text-[#EA580C] font-semibold">Pilihan</span>
+                              <span className="text-clay font-semibold">Pilihan</span>
                             </>
                           ) : null}
                         </div>
-                        <h3 className="text-sm font-bold text-[#0F2942] truncate">
+                        <h3 className="text-sm font-bold text-forest truncate">
                           {item.title}
                         </h3>
                         <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
-                          <span className="font-mono-num font-semibold text-[#0F2942]">
+                          <span className="font-mono-num font-semibold text-forest">
                             {formatIDRCompact(item.price, item.rent_period)}
                           </span>
                           <span>{item.city}</span>
@@ -648,7 +648,7 @@ export function AdminPage() {
                       <button
                         type="button"
                         onClick={() => setEditingListing(item)}
-                        className="min-h-[40px] inline-flex items-center gap-1.5 px-3 text-xs font-semibold text-[#0F2942] bg-slate-100 hover:bg-slate-200 rounded-lg"
+                        className="min-h-[40px] inline-flex items-center gap-1.5 px-3 text-xs font-semibold text-forest bg-slate-100 hover:bg-slate-200 rounded-lg"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
                         <span>Edit</span>
@@ -697,7 +697,7 @@ export function AdminPage() {
           aria-modal="true"
         >
           <div className="bg-white rounded-2xl max-w-sm w-full p-6 space-y-4">
-            <h3 className="text-base font-bold text-[#0F2942]">Hapus Properti?</h3>
+            <h3 className="text-base font-bold text-forest">Hapus Properti?</h3>
             <p className="text-sm text-slate-600">
               Properti <span className="font-semibold">{deleteTarget.title}</span> akan dihapus permanen.
             </p>

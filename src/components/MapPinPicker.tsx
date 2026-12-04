@@ -32,7 +32,7 @@ export function MapPinPicker({ latitude, longitude, onChange }: MapPinPickerProp
 
     const pinIcon = L.divIcon({
       className: 'custom-admin-pin',
-      html: `<div style="width:20px;height:20px;border-radius:9999px;background:#EA580C;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.35);"></div>`,
+      html: `<div style="width:20px;height:20px;border-radius:9999px;background:#B5532F;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.35);"></div>`,
       iconSize: [20, 20],
       iconAnchor: [10, 10],
     });
@@ -69,7 +69,7 @@ export function MapPinPicker({ latitude, longitude, onChange }: MapPinPickerProp
     ) {
       const pinIcon = L.divIcon({
         className: 'custom-admin-pin',
-        html: `<div style="width:20px;height:20px;border-radius:9999px;background:#EA580C;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.35);"></div>`,
+        html: `<div style="width:20px;height:20px;border-radius:9999px;background:#B5532F;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.35);"></div>`,
         iconSize: [20, 20],
         iconAnchor: [10, 10],
       });

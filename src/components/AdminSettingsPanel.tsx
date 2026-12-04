@@ -179,7 +179,7 @@ export function AdminSettingsPanel() {
       >
         <div className="flex items-center justify-between gap-4 pb-3 border-b border-slate-100">
           <div>
-            <h2 className="text-lg font-bold text-[#0F2942]">Pengaturan Situs & Kontak</h2>
+            <h2 className="text-lg font-bold text-forest">Pengaturan Situs & Kontak</h2>
             <p className="text-xs text-slate-500">
               Informasi ini tampil pada header, footer, tombol WhatsApp, dan halaman detail.
             </p>
@@ -271,7 +271,7 @@ export function AdminSettingsPanel() {
                 placeholder="URL Logo atau unggah gambar"
                 className="flex-1 min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg"
               />
-              <label className="min-h-[44px] px-3 inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-[#0F2942] rounded-lg cursor-pointer shrink-0">
+              <label className="min-h-[44px] px-3 inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-forest rounded-lg cursor-pointer shrink-0">
                 {uploadingLogo ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
                 ) : (
@@ -365,7 +365,7 @@ export function AdminSettingsPanel() {
           <button
             type="submit"
             disabled={saving}
-            className="min-h-[46px] px-6 inline-flex items-center gap-2 bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold rounded-xl transition-colors"
+            className="min-h-[46px] px-6 inline-flex items-center gap-2 bg-clay hover:bg-clay-dark text-white text-sm font-bold rounded-xl transition-colors"
           >
             {saving && <Loader2 className="w-4 h-4 animate-spin" />}
             <span>Simpan Pengaturan</span>
@@ -377,8 +377,8 @@ export function AdminSettingsPanel() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-[#EA580C]" />
-            <h3 className="text-base font-bold text-[#0F2942]">
+            <ShieldCheck className="w-5 h-5 text-clay" />
+            <h3 className="text-base font-bold text-forest">
               Autentikasi Dua Faktor (2FA)
             </h3>
           </div>
@@ -411,7 +411,7 @@ export function AdminSettingsPanel() {
                   type="button"
                   disabled={enrollingMfa}
                   onClick={handleStartMfaEnroll}
-                  className="min-h-[44px] px-4 bg-[#0F2942] text-white text-xs font-semibold rounded-lg"
+                  className="min-h-[44px] px-4 bg-forest text-white text-xs font-semibold rounded-lg"
                 >
                   {enrollingMfa ? 'Menyiapkan...' : 'Aktifkan 2FA Sekarang'}
                 </button>
@@ -440,7 +440,7 @@ export function AdminSettingsPanel() {
                     />
                     <button
                       type="submit"
-                      className="min-h-[44px] px-4 bg-[#EA580C] text-white text-xs font-bold rounded-lg"
+                      className="min-h-[44px] px-4 bg-clay text-white text-xs font-bold rounded-lg"
                     >
                       Verifikasi
                     </button>
@@ -451,14 +451,14 @@ export function AdminSettingsPanel() {
           )}
 
           {mfaStatusMsg && (
-            <p className="text-xs text-[#0F2942] font-medium">{mfaStatusMsg}</p>
+            <p className="text-xs text-forest font-medium">{mfaStatusMsg}</p>
           )}
         </section>
 
         <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4">
           <div className="flex items-center gap-2">
-            <KeyRound className="w-5 h-5 text-[#EA580C]" />
-            <h3 className="text-base font-bold text-[#0F2942]">Perbarui Password Admin</h3>
+            <KeyRound className="w-5 h-5 text-clay" />
+            <h3 className="text-base font-bold text-forest">Perbarui Password Admin</h3>
           </div>
 
           {!isSupabaseConfigured ? (
@@ -476,7 +476,7 @@ export function AdminSettingsPanel() {
               />
               <button
                 type="submit"
-                className="min-h-[44px] px-4 bg-[#0F2942] text-white text-xs font-semibold rounded-lg"
+                className="min-h-[44px] px-4 bg-forest text-white text-xs font-semibold rounded-lg"
               >
                 Ubah Password
               </button>

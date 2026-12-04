@@ -17,6 +17,50 @@ export type FurnishingType = 'unfurnished' | 'semi' | 'full';
 
 export type ListingStatus = 'Draft' | 'Published' | 'Terjual/Tersewa';
 
+/** Satu furnitur yang posisinya dikunci admin di foto ruangan kosong. */
+export interface StagingItem {
+  id: string;
+  /** Jenis furnitur (kunci di data/stagingFurniture) */
+  kind: string;
+  /** Titik "kaki" furnitur di lantai, pecahan 0..1 dari lebar/tinggi foto (setelah crop 16:10) */
+  x: number;
+  y: number;
+  /** Sudut mengikuti dinding, derajat (-60..60) */
+  yaw: number;
+  /** Pengali ukuran di atas ukuran otomatis (0.5..1.8) */
+  size: number;
+  flip: boolean;
+  /** Lebar tetap (pecahan lebar foto). Kosong = dihitung otomatis dari jarak ke kamera. */
+  w?: number;
+}
+
+export interface StagingScene {
+  /** URL foto (bagian dari `photos`) */
+  photo: string;
+  /** Baris cakrawala (setinggi mata kamera), pecahan 0..1 dari tinggi foto. Dasar perhitungan ukuran per jarak. */
+  horizon: number;
+  /** Tinggi/lebar foto. Kosong = 16:10 dengan crop. Diisi otomatis oleh editor admin. */
+  ratio?: number;
+  items: StagingItem[];
+}
+
+export interface IsalHotspot {
+  photo: number; // index foto (0 = foto pertama)
+  x: number; // posisi 0-100 (%)
+  y: number; // posisi 0-100 (%)
+  label: string;
+  note: string;
+  tone?: 'good' | 'watch';
+}
+
+export interface IsalNotes {
+  verdict: string; // 1-2 kalimat, suara Isal sendiri
+  good: string[];
+  watch: string[];
+  fit_for: string;
+  hotspots?: IsalHotspot[];
+}
+
 export interface Listing {
   id: string;
   slug: string;
@@ -43,6 +87,9 @@ export interface Listing {
   facilities: string[];
   photos: string[];
   youtube_url: string;
+  isal_notes?: IsalNotes | null;
+  /** Foto ruangan kosong yang bisa ditata pengunjung, lengkap dengan posisi furnitur yang dikunci admin */
+  staging_scenes: StagingScene[];
   status: ListingStatus;
   featured: boolean;
   views_count: number;

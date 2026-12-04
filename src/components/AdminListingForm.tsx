@@ -9,6 +9,12 @@ import {
 } from 'lucide-react';
 import { MapPinPicker } from './MapPinPicker';
 import {
+  IsalNotesEditor,
+  remapHotspotsOnMove,
+  remapHotspotsOnRemove,
+} from './IsalNotesEditor';
+import { StagingSceneEditor } from './StagingSceneEditor';
+import {
   createListingAdmin,
   ListingInput,
   updateListingAdmin,
@@ -20,10 +26,12 @@ import {
   FACILITIES_OPTIONS,
   FurnishingType,
   INDONESIAN_PROVINCES,
+  IsalNotes,
   Listing,
   ListingStatus,
   ListingType,
   PROPERTY_TYPES,
+  StagingScene,
   PropertyType,
   RentPeriod,
 } from '../types/property';
@@ -97,6 +105,8 @@ export function AdminListingForm({
   );
   const [photos, setPhotos] = useState<string[]>(initialListing?.photos || []);
   const [youtubeUrl, setYoutubeUrl] = useState(initialListing?.youtube_url || '');
+  const [isalNotes, setIsalNotes] = useState<IsalNotes | null>(initialListing?.isal_notes ?? null);
+  const [stagingScenes, setStagingScenes] = useState<StagingScene[]>(initialListing?.staging_scenes ?? []);
   const [status, setStatus] = useState<ListingStatus>(
     initialListing?.status || 'Draft'
   );
@@ -157,6 +167,10 @@ export function AdminListingForm({
 
   const movePhoto = (from: number, to: number) => {
     if (to < 0 || to >= photos.length) return;
+    // Titik Catatan Isal memakai indeks foto, jadi ikut disesuaikan
+    setIsalNotes((prev) =>
+      prev?.hotspots ? { ...prev, hotspots: remapHotspotsOnMove(prev.hotspots, from, to) } : prev
+    );
     setPhotos((prev) => {
       const copy = [...prev];
       const [item] = copy.splice(from, 1);
@@ -166,8 +180,22 @@ export function AdminListingForm({
   };
 
   const removePhoto = (index: number) => {
+    setIsalNotes((prev) =>
+      prev?.hotspots ? { ...prev, hotspots: remapHotspotsOnRemove(prev.hotspots, index) } : prev
+    );
     setPhotos((prev) => prev.filter((_, idx) => idx !== index));
   };
+
+  const toggleStagingPhoto = (url: string) => {
+    setStagingScenes((prev) =>
+      prev.some((s) => s.photo === url)
+        ? prev.filter((s) => s.photo !== url)
+        : [...prev, { photo: url, horizon: 0.45, items: [] }]
+    );
+  };
+
+  const updateScene = (next: StagingScene) =>
+    setStagingScenes((prev) => prev.map((s) => (s.photo === next.photo ? next : s)));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -179,6 +207,10 @@ export function AdminListingForm({
     }
     if (!city.trim()) {
       setErrorMsg('Kota / Kabupaten wajib diisi.');
+      return;
+    }
+    if (isalNotes && !isalNotes.verdict.trim()) {
+      setErrorMsg('Catatan Isal: isi kesimpulan, atau kosongkan semua kolom Catatan Isal.');
       return;
     }
     const numericPrice = Number(price);
@@ -212,6 +244,8 @@ export function AdminListingForm({
       facilities,
       photos,
       youtube_url: youtubeUrl.trim(),
+      isal_notes: isalNotes,
+      staging_scenes: stagingScenes.filter((s) => photos.includes(s.photo)),
       status,
       featured,
       meta_title: metaTitle.trim(),
@@ -235,7 +269,7 @@ export function AdminListingForm({
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
         <div>
-          <h2 className="text-xl font-bold text-[#0F2942]">
+          <h2 className="text-xl font-bold text-forest">
             {isEditing ? 'Edit Properti' : 'Tambah Properti Baru'}
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -259,7 +293,7 @@ export function AdminListingForm({
 
       {/* Informasi Utama */}
       <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
-        <h3 className="text-sm font-bold text-[#0F2942]">Informasi Utama</h3>
+        <h3 className="text-sm font-bold text-forest">Informasi Utama</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2">
@@ -272,7 +306,7 @@ export function AdminListingForm({
               value={title}
               onChange={(e) => handleTitleChange(e.target.value)}
               placeholder="Contoh: Rumah Tropis Modern 2 Lantai di Kemang"
-              className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+              className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest"
             />
           </div>
 
@@ -288,7 +322,7 @@ export function AdminListingForm({
                 setSlug(slugify(e.target.value));
               }}
               placeholder="rumah-tropis-modern-kemang"
-              className="w-full min-h-[44px] px-3 text-sm font-mono-num border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+              className="w-full min-h-[44px] px-3 text-sm font-mono-num border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest"
             />
           </div>
 
@@ -304,7 +338,7 @@ export function AdminListingForm({
                   onClick={() => setListingType(lt)}
                   className={`min-h-[44px] text-sm font-semibold rounded-lg border transition-colors ${
                     listingType === lt
-                      ? 'bg-[#0F2942] text-white border-[#0F2942]'
+                      ? 'bg-forest text-white border-forest'
                       : 'bg-white text-slate-700 border-slate-200'
                   }`}
                 >
@@ -321,7 +355,7 @@ export function AdminListingForm({
             <select
               value={propertyType}
               onChange={(e) => setPropertyType(e.target.value as PropertyType)}
-              className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+              className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-forest"
             >
               {PROPERTY_TYPES.map((pt) => (
                 <option key={pt} value={pt}>
@@ -342,7 +376,7 @@ export function AdminListingForm({
               value={price}
               onChange={(e) => setPrice(e.target.value)}
               placeholder="Contoh: 2500000000"
-              className="w-full min-h-[44px] px-3 text-sm font-mono-num border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+              className="w-full min-h-[44px] px-3 text-sm font-mono-num border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest"
             />
           </div>
 
@@ -354,7 +388,7 @@ export function AdminListingForm({
               <select
                 value={rentPeriod}
                 onChange={(e) => setRentPeriod(e.target.value as RentPeriod)}
-                className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+                className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-forest"
               >
                 <option value="per bulan">Per Bulan</option>
                 <option value="per tahun">Per Tahun</option>
@@ -371,7 +405,7 @@ export function AdminListingForm({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Jelaskan keunggulan bangunan, lingkungan, akses jalan, dan kondisi legalitas..."
-              className="w-full p-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+              className="w-full p-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest"
             />
           </div>
         </div>
@@ -379,7 +413,7 @@ export function AdminListingForm({
 
       {/* Lokasi & Peta */}
       <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
-        <h3 className="text-sm font-bold text-[#0F2942]">Lokasi & Pin Peta</h3>
+        <h3 className="text-sm font-bold text-forest">Lokasi & Pin Peta</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
@@ -389,7 +423,7 @@ export function AdminListingForm({
             <select
               value={province}
               onChange={(e) => setProvince(e.target.value)}
-              className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+              className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-forest"
             >
               {INDONESIAN_PROVINCES.map((prov) => (
                 <option key={prov} value={prov}>
@@ -408,7 +442,7 @@ export function AdminListingForm({
               value={city}
               onChange={(e) => setCity(e.target.value)}
               placeholder="Bandung Barat / Cimahi"
-              className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+              className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest"
             />
           </div>
           <div>
@@ -420,7 +454,7 @@ export function AdminListingForm({
               value={district}
               onChange={(e) => setDistrict(e.target.value)}
               placeholder="Padalarang / Ngamprah"
-              className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+              className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest"
             />
           </div>
           <div className="sm:col-span-3">
@@ -432,7 +466,7 @@ export function AdminListingForm({
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Jl. Kemang Timur No. 18..."
-              className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+              className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest"
             />
           </div>
 
@@ -478,7 +512,7 @@ export function AdminListingForm({
 
       {/* Spesifikasi */}
       <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
-        <h3 className="text-sm font-bold text-[#0F2942]">Spesifikasi & Legalitas</h3>
+        <h3 className="text-sm font-bold text-forest">Spesifikasi & Legalitas</h3>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           <div>
@@ -601,7 +635,7 @@ export function AdminListingForm({
                   key={fac}
                   className={`min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-lg border text-xs font-medium cursor-pointer transition-colors ${
                     checked
-                      ? 'bg-[#0F2942]/5 border-[#0F2942] text-[#0F2942]'
+                      ? 'bg-forest/5 border-forest text-forest'
                       : 'bg-white border-slate-200 text-slate-700'
                   }`}
                 >
@@ -609,7 +643,7 @@ export function AdminListingForm({
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleFacility(fac)}
-                    className="accent-[#EA580C] w-4 h-4"
+                    className="accent-clay w-4 h-4"
                   />
                   <span>{fac}</span>
                 </label>
@@ -623,14 +657,14 @@ export function AdminListingForm({
       <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-[#0F2942]">
+            <h3 className="text-sm font-bold text-forest">
               Foto Properti ({photos.length}/20)
             </h3>
             <p className="text-xs text-slate-500">
               Format JPG, PNG, atau WebP (kompresi otomatis maksimal 5 MB). Foto pertama menjadi cover. Tarik atau gunakan tombol panah untuk mengurutkan.
             </p>
           </div>
-          <label className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 bg-[#0F2942] hover:bg-[#163A5F] text-white text-xs font-semibold rounded-lg cursor-pointer shrink-0">
+          <label className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 bg-forest hover:bg-[#163020] text-white text-xs font-semibold rounded-lg cursor-pointer shrink-0">
             {uploadingPhotos ? (
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
@@ -675,7 +709,7 @@ export function AdminListingForm({
                 <div className="p-2 bg-white border-t border-slate-200 flex items-center justify-between gap-1">
                   <div className="flex items-center gap-1">
                     <GripVertical className="w-3.5 h-3.5 text-slate-400 cursor-grab" />
-                    <span className="text-[11px] font-semibold text-[#0F2942]">
+                    <span className="text-[11px] font-semibold text-forest">
                       {idx === 0 ? 'Cover' : `#${idx + 1}`}
                     </span>
                   </div>
@@ -708,10 +742,39 @@ export function AdminListingForm({
                     </button>
                   </div>
                 </div>
+                <label className="flex items-center gap-2 px-2 py-2 border-t border-slate-200 bg-cream/60 text-[11px] font-semibold text-forest cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={stagingScenes.some((s) => s.photo === url)}
+                    onChange={() => toggleStagingPhoto(url)}
+                    className="w-4 h-4 accent-[#B5532F]"
+                  />
+                  <span>Ruangan kosong (bisa ditata)</span>
+                </label>
               </div>
             ))}
           </div>
         )}
+
+        {stagingScenes
+          .filter((s) => photos.includes(s.photo))
+          .map((scene) => (
+            <details
+              key={scene.photo}
+              open={scene.items.length === 0}
+              className="rounded-xl border border-forest/20 bg-cream/40 p-4"
+            >
+              <summary className="cursor-pointer text-sm font-bold text-forest">
+                Atur furnitur &ldquo;Coba tata sendiri&rdquo; &middot; Foto {photos.indexOf(scene.photo) + 1}
+                <span className="ml-2 text-xs font-normal text-slate-500">
+                  ({scene.items.length} furnitur)
+                </span>
+              </summary>
+              <div className="mt-4">
+                <StagingSceneEditor scene={scene} onChange={updateScene} />
+              </div>
+            </details>
+          ))}
 
         <div>
           <label className="block text-xs font-semibold text-slate-700 mb-1.5">
@@ -722,14 +785,25 @@ export function AdminListingForm({
             value={youtubeUrl}
             onChange={(e) => setYoutubeUrl(e.target.value)}
             placeholder="https://www.youtube.com/watch?v=..."
-            className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+            className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest"
           />
         </div>
       </section>
 
+      {/* Catatan Isal */}
+      <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+        <div>
+          <h3 className="text-sm font-bold text-forest">Catatan Isal (Opsional)</h3>
+          <p className="text-xs text-slate-500">
+            Penilaian jujur soal rumah ini. Tampil di halaman listing, kuis, dan bandingkan. Kosongkan semua kolom untuk menyembunyikannya.
+          </p>
+        </div>
+        <IsalNotesEditor photos={photos} value={isalNotes} onChange={setIsalNotes} />
+      </section>
+
       {/* Publikasi & SEO */}
       <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
-        <h3 className="text-sm font-bold text-[#0F2942]">Publikasi & SEO</h3>
+        <h3 className="text-sm font-bold text-forest">Publikasi & SEO</h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
@@ -753,9 +827,9 @@ export function AdminListingForm({
                 type="checkbox"
                 checked={featured}
                 onChange={(e) => setFeatured(e.target.checked)}
-                className="accent-[#EA580C] w-4 h-4"
+                className="accent-clay w-4 h-4"
               />
-              <span className="text-sm font-semibold text-[#0F2942]">
+              <span className="text-sm font-semibold text-forest">
                 Tampilkan di Properti Pilihan (Featured)
               </span>
             </label>
@@ -800,7 +874,7 @@ export function AdminListingForm({
         <button
           type="submit"
           disabled={saving || uploadingPhotos}
-          className="w-full sm:w-auto min-h-[48px] px-8 inline-flex items-center justify-center gap-2 bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold rounded-xl transition-colors disabled:opacity-60"
+          className="w-full sm:w-auto min-h-[48px] px-8 inline-flex items-center justify-center gap-2 bg-clay hover:bg-clay-dark text-white text-sm font-bold rounded-xl transition-colors disabled:opacity-60"
         >
           {saving && <Loader2 className="w-4 h-4 animate-spin" />}
           <span>{isEditing ? 'Simpan Perubahan' : 'Simpan Properti'}</span>

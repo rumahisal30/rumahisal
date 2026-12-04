@@ -60,7 +60,7 @@ export function PropertyMap({
       const priceLabel = formatIDRCompact(item.price, item.rent_period);
       const markerIcon = L.divIcon({
         className: 'custom-price-pin',
-        html: `<div style="background:#0F2942;color:#fff;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:700;white-space:nowrap;border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,0.2);">${priceLabel}</div>`,
+        html: `<div style="background:#1F3D2B;color:#fff;padding:4px 8px;border-radius:8px;font-size:11px;font-weight:700;white-space:nowrap;border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,0.2);">${priceLabel}</div>`,
         iconSize: [110, 28],
         iconAnchor: [55, 14],
       });
@@ -79,11 +79,11 @@ export function PropertyMap({
       marker.bindPopup(`
         <div style="width:220px;font-family:'Plus Jakarta Sans',sans-serif;">
           <div style="padding:10px 12px;">
-            <div style="font-size:11px;color:#EA580C;font-weight:700;">${item.listing_type} · ${item.property_type}</div>
-            <div style="font-size:13px;font-weight:700;color:#0F2942;margin:4px 0;line-height:1.3;">${safeTitle}</div>
+            <div style="font-size:11px;color:#B5532F;font-weight:700;">${item.listing_type} · ${item.property_type}</div>
+            <div style="font-size:13px;font-weight:700;color:#1F3D2B;margin:4px 0;line-height:1.3;">${safeTitle}</div>
             <div style="font-size:11px;color:#64748B;margin-bottom:6px;">${safeLocation}</div>
-            <div style="font-size:14px;font-weight:800;color:#0F2942;margin-bottom:8px;">${priceLabel}</div>
-            <a href="/properti/${encodeURIComponent(item.slug)}" style="display:inline-block;background:#EA580C;color:#fff;font-size:11px;font-weight:600;padding:6px 10px;border-radius:6px;text-decoration:none;">Lihat Detail</a>
+            <div style="font-size:14px;font-weight:800;color:#1F3D2B;margin-bottom:8px;">${priceLabel}</div>
+            <a href="/properti/${encodeURIComponent(item.slug)}" style="display:inline-block;background:#B5532F;color:#fff;font-size:11px;font-weight:600;padding:6px 10px;border-radius:6px;text-decoration:none;">Lihat Detail</a>
           </div>
         </div>
       `);

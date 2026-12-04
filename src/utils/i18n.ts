@@ -30,8 +30,6 @@ export const translations = {
       viewAll: 'Lihat Semua',
       latestTitle: 'Listing Terbaru',
       latestSubtitle: 'Properti yang baru ditambahkan dan siap survei minggu ini.',
-      areasTitle: 'Area Populer',
-      areasSubtitle: 'Telusuri ketersediaan unit berdasarkan kawasan favorit.',
       aboutTitle: 'Tentang rumahisal.com',
       contactTitle: 'Konsultasi Langsung dengan Tim Kami',
       contactSubtitle:
@@ -110,7 +108,6 @@ export const translations = {
     },
     footer: {
       navigation: 'Navigasi',
-      popularAreas: 'Area Populer',
       contact: 'Kontak',
       privacy: 'Kebijakan Privasi',
       adminLogin: 'Portal Admin',
@@ -146,8 +143,6 @@ export const translations = {
       viewAll: 'View All',
       latestTitle: 'Latest Listings',
       latestSubtitle: 'Newly added properties available for private viewing this week.',
-      areasTitle: 'Popular Areas',
-      areasSubtitle: 'Explore available properties across sought-after neighborhoods.',
       aboutTitle: 'About rumahisal.com',
       contactTitle: 'Speak Directly With Our Team',
       contactSubtitle:
@@ -226,7 +221,6 @@ export const translations = {
     },
     footer: {
       navigation: 'Navigation',
-      popularAreas: 'Popular Areas',
       contact: 'Contact',
       privacy: 'Privacy Policy',
       adminLogin: 'Admin Portal',

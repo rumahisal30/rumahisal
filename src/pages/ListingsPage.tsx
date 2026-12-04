@@ -177,8 +177,8 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
               onClick={() => setListingType(val)}
               className={`min-h-[38px] text-xs font-semibold rounded-md transition-colors ${
                 listingType === val
-                  ? 'bg-white text-[#0F2942] shadow-sm'
-                  : 'text-slate-600 hover:text-[#0F2942]'
+                  ? 'bg-white text-forest shadow-sm'
+                  : 'text-slate-600 hover:text-forest'
               }`}
             >
               {val === '' ? (lang === 'id' ? 'Semua' : 'All') : val}
@@ -194,7 +194,7 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
         <select
           value={propertyType}
           onChange={(e) => setPropertyType(e.target.value as PropertyType | '')}
-          className="w-full min-h-[44px] px-3 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+          className="w-full min-h-[44px] px-3 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest"
         >
           <option value="">{t.hero.allTypes}</option>
           {PROPERTY_TYPES.map((pt) => (
@@ -214,7 +214,7 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
           value={location}
           onChange={(e) => setLocation(e.target.value)}
           placeholder={t.hero.locationPlaceholder}
-          className="w-full min-h-[44px] px-3 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+          className="w-full min-h-[44px] px-3 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-forest"
         />
       </div>
 
@@ -230,7 +230,7 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
             value={minPrice}
             onChange={(e) => setMinPrice(e.target.value)}
             placeholder="Rp 0"
-            className="w-full min-h-[44px] px-3 text-sm bg-white border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+            className="w-full min-h-[44px] px-3 text-sm bg-white border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:ring-2 focus:ring-forest"
           />
         </div>
         <div>
@@ -244,7 +244,7 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
             placeholder="Maks"
-            className="w-full min-h-[44px] px-3 text-sm bg-white border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+            className="w-full min-h-[44px] px-3 text-sm bg-white border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:ring-2 focus:ring-forest"
           />
         </div>
       </div>
@@ -261,7 +261,7 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
               onClick={() => setMinBedrooms(kt)}
               className={`min-h-[40px] text-xs font-semibold rounded-lg border transition-colors ${
                 minBedrooms === kt
-                  ? 'bg-[#0F2942] text-white border-[#0F2942]'
+                  ? 'bg-forest text-white border-forest'
                   : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
               }`}
             >
@@ -282,7 +282,7 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
             value={minLandArea}
             onChange={(e) => setMinLandArea(e.target.value)}
             placeholder="0 m²"
-            className="w-full min-h-[44px] px-3 text-sm bg-white border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+            className="w-full min-h-[44px] px-3 text-sm bg-white border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:ring-2 focus:ring-forest"
           />
         </div>
         <div>
@@ -295,7 +295,7 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
             value={minBuildingArea}
             onChange={(e) => setMinBuildingArea(e.target.value)}
             placeholder="0 m²"
-            className="w-full min-h-[44px] px-3 text-sm bg-white border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+            className="w-full min-h-[44px] px-3 text-sm bg-white border border-slate-200 rounded-lg font-mono-num focus:outline-none focus:ring-2 focus:ring-forest"
           />
         </div>
       </div>
@@ -303,7 +303,7 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
       <button
         type="button"
         onClick={handleReset}
-        className="w-full min-h-[44px] text-xs font-semibold text-slate-600 hover:text-[#0F2942] border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
+        className="w-full min-h-[44px] text-xs font-semibold text-slate-600 hover:text-forest border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
       >
         {t.listing.resetFilter}
       </button>
@@ -316,7 +316,7 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
         {/* Header & Controls Bar */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0F2942] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-forest tracking-tight">
               {pageTitleText}
             </h1>
             <p className="text-sm text-slate-600 mt-1 tabular-nums">
@@ -329,9 +329,9 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
             <button
               type="button"
               onClick={() => setMobileFilterOpen(true)}
-              className="lg:hidden min-h-[44px] inline-flex items-center gap-2 px-4 bg-white border border-slate-200 rounded-lg text-sm font-semibold text-[#0F2942]"
+              className="lg:hidden min-h-[44px] inline-flex items-center gap-2 px-4 bg-white border border-slate-200 rounded-lg text-sm font-semibold text-forest"
             >
-              <SlidersHorizontal className="w-4 h-4 text-[#EA580C]" />
+              <SlidersHorizontal className="w-4 h-4 text-clay" />
               <span>{t.listing.filter}</span>
             </button>
 
@@ -342,7 +342,7 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
                 setSort(e.target.value as 'newest' | 'cheapest' | 'expensive')
               }
               aria-label="Urutkan properti"
-              className="min-h-[44px] px-3 text-sm bg-white border border-slate-200 rounded-lg font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0F2942]"
+              className="min-h-[44px] px-3 text-sm bg-white border border-slate-200 rounded-lg font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-forest"
             >
               <option value="newest">{t.listing.sortNewest}</option>
               <option value="cheapest">{t.listing.sortCheapest}</option>
@@ -356,8 +356,8 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
                 onClick={() => setViewMode('grid')}
                 className={`min-h-[36px] px-3 inline-flex items-center gap-1.5 text-xs font-semibold rounded-md transition-colors ${
                   viewMode === 'grid'
-                    ? 'bg-[#0F2942] text-white'
-                    : 'text-slate-600 hover:text-[#0F2942]'
+                    ? 'bg-forest text-white'
+                    : 'text-slate-600 hover:text-forest'
                 }`}
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
@@ -368,8 +368,8 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
                 onClick={() => setViewMode('list')}
                 className={`min-h-[36px] px-3 inline-flex items-center gap-1.5 text-xs font-semibold rounded-md transition-colors ${
                   viewMode === 'list'
-                    ? 'bg-[#0F2942] text-white'
-                    : 'text-slate-600 hover:text-[#0F2942]'
+                    ? 'bg-forest text-white'
+                    : 'text-slate-600 hover:text-forest'
                 }`}
               >
                 <List className="w-3.5 h-3.5" />
@@ -380,8 +380,8 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
                 onClick={() => setViewMode('map')}
                 className={`min-h-[36px] px-3 inline-flex items-center gap-1.5 text-xs font-semibold rounded-md transition-colors ${
                   viewMode === 'map'
-                    ? 'bg-[#0F2942] text-white'
-                    : 'text-slate-600 hover:text-[#0F2942]'
+                    ? 'bg-forest text-white'
+                    : 'text-slate-600 hover:text-forest'
                 }`}
               >
                 <MapIcon className="w-3.5 h-3.5" />
@@ -395,7 +395,7 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Desktop Sidebar Filter */}
           <aside className="hidden lg:block lg:col-span-3 bg-white border border-slate-200 rounded-xl p-5 sticky top-24">
-            <h2 className="text-sm font-bold text-[#0F2942] mb-4">{t.listing.filter}</h2>
+            <h2 className="text-sm font-bold text-forest mb-4">{t.listing.filter}</h2>
             {renderFilterFields()}
           </aside>
 
@@ -412,7 +412,7 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
               </div>
             ) : filteredListings.length === 0 ? (
               <div className="bg-white border border-slate-200 rounded-xl p-10 text-center space-y-3">
-                <h2 className="text-lg font-bold text-[#0F2942]">
+                <h2 className="text-lg font-bold text-forest">
                   {t.listing.noResultsTitle}
                 </h2>
                 <p className="text-sm text-slate-600 max-w-md mx-auto">
@@ -421,7 +421,7 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="mt-2 inline-flex items-center justify-center min-h-[44px] px-5 bg-[#EA580C] text-white text-sm font-semibold rounded-lg hover:bg-[#C2410C] transition-colors"
+                  className="mt-2 inline-flex items-center justify-center min-h-[44px] px-5 bg-clay text-white text-sm font-semibold rounded-lg hover:bg-clay-dark transition-colors"
                 >
                   {t.listing.resetFilter}
                 </button>
@@ -457,7 +457,7 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
         <div className="fixed inset-0 z-50 lg:hidden bg-black/50 backdrop-blur-xs flex items-end">
           <div className="w-full max-h-[88vh] bg-white rounded-t-3xl flex flex-col overflow-hidden">
             <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-              <h2 className="text-base font-bold text-[#0F2942]">{t.listing.filter}</h2>
+              <h2 className="text-base font-bold text-forest">{t.listing.filter}</h2>
               <button
                 type="button"
                 onClick={() => setMobileFilterOpen(false)}
@@ -471,7 +471,7 @@ export function ListingsPage({ forcedListingType }: ListingsPageProps) {
               <button
                 type="button"
                 onClick={() => setMobileFilterOpen(false)}
-                className="w-full min-h-[48px] bg-[#EA580C] text-white font-bold text-sm rounded-xl"
+                className="w-full min-h-[48px] bg-clay text-white font-bold text-sm rounded-xl"
               >
                 {t.listing.applyFilter} ({filteredListings.length})
               </button>

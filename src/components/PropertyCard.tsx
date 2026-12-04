@@ -68,14 +68,14 @@ export function PropertyCard({ listing, layout = 'grid' }: PropertyCardProps) {
           type="button"
           onClick={() => toggleFavorite(listing.id)}
           aria-label={saved ? t.detail.saved : t.detail.save}
-          className="absolute top-3 right-3 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-slate-700 hover:text-[#EA580C] shadow-sm transition-colors"
+          className="absolute top-3 right-3 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-slate-700 hover:text-clay shadow-sm transition-colors"
         >
-          <Heart className={`w-4 h-4 ${saved ? 'fill-[#EA580C] text-[#EA580C]' : ''}`} />
+          <Heart className={`w-4 h-4 ${saved ? 'fill-clay text-clay' : ''}`} />
         </button>
 
         {/* Subtle 1-item corner status indicator when Sold or Featured */}
         {listing.status === 'Terjual/Tersewa' ? (
-          <div className="absolute bottom-0 left-0 right-0 bg-[#0F2942]/85 text-white text-xs font-semibold px-3 py-1.5">
+          <div className="absolute bottom-0 left-0 right-0 bg-forest/85 text-white text-xs font-semibold px-3 py-1.5">
             {t.listing.soldLabel}
           </div>
         ) : null}
@@ -86,7 +86,7 @@ export function PropertyCard({ listing, layout = 'grid' }: PropertyCardProps) {
         <div className="space-y-1.5">
           {/* Clean unboxed metadata kicker (Zero-Pill Discipline) */}
           <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 truncate">
-            <span className="text-[#EA580C] font-semibold">{listing.listing_type}</span>
+            <span className="text-clay font-semibold">{listing.listing_type}</span>
             <span aria-hidden="true">·</span>
             <span>{listing.property_type}</span>
             <span aria-hidden="true">·</span>
@@ -94,13 +94,13 @@ export function PropertyCard({ listing, layout = 'grid' }: PropertyCardProps) {
             {listing.featured ? (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="text-[#0F2942] font-semibold">{t.listing.featuredLabel}</span>
+                <span className="text-forest font-semibold">{t.listing.featuredLabel}</span>
               </>
             ) : null}
           </div>
 
           <Link to={`/properti/${listing.slug}`} className="block">
-            <h3 className="text-base font-bold text-[#0F2942] group-hover:text-[#EA580C] transition-colors line-clamp-2 leading-snug">
+            <h3 className="text-base font-bold text-forest group-hover:text-clay transition-colors line-clamp-2 leading-snug">
               {listing.title}
             </h3>
           </Link>
@@ -112,7 +112,7 @@ export function PropertyCard({ listing, layout = 'grid' }: PropertyCardProps) {
         </div>
 
         <div className="pt-3 border-t border-slate-100 flex items-baseline justify-between gap-3">
-          <div className="text-lg font-extrabold text-[#0F2942] font-mono-num whitespace-nowrap">
+          <div className="text-lg font-extrabold text-forest font-mono-num whitespace-nowrap">
             {formatIDRCompact(listing.price, listing.rent_period)}
           </div>
           {specParts.length > 0 && (

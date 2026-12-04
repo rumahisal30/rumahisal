@@ -15,6 +15,16 @@ Website listing properti (React + Vite + Express + Supabase). Listing dikelola o
 3. Jalankan seluruh isi `supabase/schema.sql` di SQL Editor.
 4. Daftarkan admin: `INSERT INTO public.admin_access (user_id, email) VALUES ('UUID-ADMIN', 'email-admin');`
 
+### Database yang sudah berjalan
+
+Kalau database sudah dibuat dari `schema.sql` versi lama, jalankan file di `supabase/migrations/` berurutan (001, lalu 002) di SQL Editor **sebelum** men-deploy kode baru. Keduanya aman dijalankan ulang. Tanpa itu, menyimpan listing dari admin akan gagal karena kolom `isal_notes` dan `staging_scenes` belum ada. Project baru cukup `schema.sql`.
+
+## Mengisi konten per listing (admin)
+
+- **Catatan Isal**: kesimpulan, yang bagus, yang perlu dipikirkan, cocok untuk siapa, dan titik di foto (klik foto untuk menaruh titik, seret untuk memindah).
+- **Coba tata sendiri**: di grid foto, centang "Ruangan kosong (bisa ditata)" pada foto yang memang kosong, lalu buka panel "Atur furnitur" di bawah grid. Atur garis cakrawala (setinggi lensa kamera), tambah furnitur, seret "kaki"-nya ke lantai, lalu atur sudut mengikuti dinding. Ukuran furnitur dihitung otomatis dari jaraknya ke kamera. Furnitur memakai foto berlatar transparan di `public/staging/` (katalog di `src/data/stagingFurniture.ts`); untuk mode preview ada tiga ruangan contoh (G-Land) di `src/data/demoStagingScenes.ts` yang ditempelkan ke listing pertama, hapus barisnya di `seedListings.ts` kalau tidak diperlukan. Pengunjung hanya memasang dan melepas furnitur (dengan animasi); posisinya terkunci. Fitur tampil kalau ada minimal satu foto dengan furnitur.
+- **Foto Isal**: taruh file di `public/isal.jpg`. Kalau belum ada, beranda menampilkan monogram.
+
 ## Deploy (hosting Node.js)
 
 - Node.js 22.x
@@ -23,3 +33,5 @@ Website listing properti (React + Vite + Express + Supabase). Listing dikelola o
 - Environment variables (isi sebelum build pertama): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `APP_URL=https://rumahisal.com`, `NODE_ENV=production`
 - Jangan upload `.env`, `node_modules`, atau `dist`.
 - Setelah live, daftarkan `https://rumahisal.com/sitemap.xml` di Google Search Console.
+
+> Catatan: data kontak yang sudah tersimpan di tabel `site_settings` tidak berubah oleh `schema.sql`. Untuk database yang sudah berjalan, perbarui nomor WhatsApp, telepon, email, dan alamat lewat panel Pengaturan di admin.

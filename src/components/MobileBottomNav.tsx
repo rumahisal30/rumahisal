@@ -34,7 +34,7 @@ export function MobileBottomNav() {
       <Link
         to="/"
         className={`flex flex-col items-center justify-center h-full text-[11px] font-medium ${
-          isHome ? 'text-[#EA580C]' : 'text-slate-600'
+          isHome ? 'text-clay' : 'text-slate-600'
         }`}
       >
         <Home className="w-5 h-5" />
@@ -43,7 +43,7 @@ export function MobileBottomNav() {
       <Link
         to="/properti"
         className={`flex flex-col items-center justify-center h-full text-[11px] font-medium ${
-          isListings ? 'text-[#EA580C]' : 'text-slate-600'
+          isListings ? 'text-clay' : 'text-slate-600'
         }`}
       >
         <Building2 className="w-5 h-5" />
@@ -52,7 +52,7 @@ export function MobileBottomNav() {
       <Link
         to="/favorit"
         className={`relative flex flex-col items-center justify-center h-full text-[11px] font-medium ${
-          isFav ? 'text-[#EA580C]' : 'text-slate-600'
+          isFav ? 'text-clay' : 'text-slate-600'
         }`}
       >
         <Heart className="w-5 h-5" />
@@ -65,9 +65,9 @@ export function MobileBottomNav() {
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex flex-col items-center justify-center h-full text-[11px] font-medium text-[#0F2942]"
+        className="flex flex-col items-center justify-center h-full text-[11px] font-medium text-forest"
       >
-        <MessageCircle className="w-5 h-5 text-[#EA580C]" />
+        <MessageCircle className="w-5 h-5 text-clay" />
         <span className="mt-0.5">WhatsApp</span>
       </a>
     </nav>
