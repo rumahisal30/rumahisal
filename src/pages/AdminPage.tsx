@@ -13,9 +13,11 @@ import {
   Search,
   Settings,
   Trash2,
+  Users,
 } from 'lucide-react';
 import { AdminListingForm } from '../components/AdminListingForm';
 import { AdminSettingsPanel } from '../components/AdminSettingsPanel';
+import { LeadsPanel } from '../components/LeadsPanel';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import {
   deleteListingAdmin,
@@ -27,7 +29,7 @@ import { Listing, ListingStatus } from '../types/property';
 import { formatIDRCompact } from '../utils/formatters';
 import { applySeoMetadata } from '../utils/seo';
 
-type AdminTab = 'listings' | 'stats' | 'settings';
+type AdminTab = 'listings' | 'leads' | 'stats' | 'settings';
 
 export function AdminPage() {
   const [authLoading, setAuthLoading] = useState(true);
@@ -429,6 +431,18 @@ export function AdminPage() {
             </button>
             <button
               type="button"
+              onClick={() => setActiveTab('leads')}
+              className={`min-h-[40px] inline-flex items-center gap-2 px-4 text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap ${
+                activeTab === 'leads'
+                  ? 'bg-forest text-white'
+                  : 'text-slate-600 hover:text-forest'
+              }`}
+            >
+              <Users className="w-4 h-4" />
+              <span>Calon Pembeli</span>
+            </button>
+            <button
+              type="button"
               onClick={() => setActiveTab('stats')}
               className={`min-h-[40px] inline-flex items-center gap-2 px-4 text-xs sm:text-sm font-semibold rounded-lg whitespace-nowrap ${
                 activeTab === 'stats'
@@ -470,6 +484,8 @@ export function AdminPage() {
           />
         ) : activeTab === 'settings' ? (
           <AdminSettingsPanel />
+        ) : activeTab === 'leads' ? (
+          <LeadsPanel />
         ) : activeTab === 'stats' ? (
           <div className="space-y-6">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

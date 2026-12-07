@@ -1,11 +1,20 @@
 import { DEFAULT_SITE_SETTINGS, SEED_LISTINGS } from '../data/seedListings';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
-import { Listing, ListingFilters, ListingStatus, SiteSettings } from '../types/property';
+import {
+  Lead,
+  LeadInput,
+  LeadStatus,
+  Listing,
+  ListingFilters,
+  ListingStatus,
+  SiteSettings,
+} from '../types/property';
 import { slugify } from '../utils/formatters';
 
 // In-memory preview store ONLY used when Supabase env vars are not configured yet
 let previewListings: Listing[] = [...SEED_LISTINGS];
 let previewSettings: SiteSettings = { ...DEFAULT_SITE_SETTINGS };
+let previewLeads: Lead[] = [];
 
 export async function fetchPublishedListings(filters?: ListingFilters): Promise<Listing[]> {
   let items: Listing[] = [];
@@ -297,4 +306,51 @@ export async function updateSiteSettingsAdmin(
 
   previewSettings = { ...previewSettings, ...settings, updated_at: new Date().toISOString() };
   return previewSettings;
+}
+
+// ============================================================================
+// Calon pembeli (leads)
+// ============================================================================
+
+/** Publik: hanya menambah. Tidak ada select, jadi pengunjung tidak bisa membaca data orang lain. */
+export async function submitLead(input: LeadInput): Promise<void> {
+  if (supabase && isSupabaseConfigured) {
+    const { error } = await supabase.from('leads').insert({ ...input, status: 'baru' });
+    if (error) throw new Error(error.message);
+    return;
+  }
+  previewLeads = [
+    { ...input, id: `lead-${Date.now()}`, created_at: new Date().toISOString(), status: 'baru' },
+    ...previewLeads,
+  ];
+}
+
+export async function fetchLeadsAdmin(): Promise<Lead[]> {
+  if (supabase && isSupabaseConfigured) {
+    const { data, error } = await supabase
+      .from('leads')
+      .select('*')
+      .order('created_at', { ascending: false });
+    if (error) throw new Error(error.message);
+    return (data || []) as Lead[];
+  }
+  return [...previewLeads];
+}
+
+export async function updateLeadStatusAdmin(id: string, status: LeadStatus): Promise<void> {
+  if (supabase && isSupabaseConfigured) {
+    const { error } = await supabase.from('leads').update({ status }).eq('id', id);
+    if (error) throw new Error(error.message);
+    return;
+  }
+  previewLeads = previewLeads.map((l) => (l.id === id ? { ...l, status } : l));
+}
+
+export async function deleteLeadAdmin(id: string): Promise<void> {
+  if (supabase && isSupabaseConfigured) {
+    const { error } = await supabase.from('leads').delete().eq('id', id);
+    if (error) throw new Error(error.message);
+    return;
+  }
+  previewLeads = previewLeads.filter((l) => l.id !== id);
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { VirtualStaging } from '../components/VirtualStaging';
-import { IsalNotesCard, IsalPhoto } from '../components/IsalHotspots';
+import { IsalLightboxPhoto, IsalNotesCard, IsalPhoto } from '../components/IsalHotspots';
 import { Link, useParams } from 'react-router-dom';
 import QRCode from 'qrcode';
 import {
@@ -611,11 +611,12 @@ export function ListingDetailPage() {
           </div>
 
           <div className="relative flex-1 flex items-center justify-center my-4">
-            <img
+            <IsalLightboxPhoto
+              key={activePhotoIndex}
               src={photos[activePhotoIndex]}
               alt={`${listing.title} - ${activePhotoIndex + 1}`}
-              referrerPolicy="no-referrer"
-              className="max-h-[75vh] max-w-full object-contain rounded-lg"
+              index={activePhotoIndex}
+              notes={listing.isal_notes}
             />
 
             {photos.length > 1 && (

@@ -50,7 +50,16 @@ export function PrivacyPage() {
                 Saat Anda menekan tombol Chat WhatsApp atau Telepon, komunikasi berlangsung langsung
                 antara Anda dan tim konsultan kami sesuai kebijakan privasi penyedia layanan terkait.
               </p>
-              <h2 className="text-lg font-bold text-forest pt-2">4. Kontak</h2>
+              <h2 className="text-lg font-bold text-forest pt-2">
+                4. Formulir &ldquo;Kabari Aku&rdquo;
+              </h2>
+              <p>
+                Jika Anda mengisi formulir tersebut, kami menyimpan nama, nomor WhatsApp, dan
+                keterangan yang Anda tulis (budget, area, catatan) untuk menghubungi Anda soal
+                properti yang cocok. Data ini hanya dapat dilihat oleh pemilik situs, tidak dijual
+                atau dibagikan ke pihak lain, dan dapat dihapus kapan saja dengan menghubungi kami.
+              </p>
+              <h2 className="text-lg font-bold text-forest pt-2">5. Kontak</h2>
               <p>
                 Pertanyaan mengenai kebijakan privasi dapat dikirimkan ke {siteSettings.email} atau
                 kantor kami di {siteSettings.office_address}.
@@ -76,7 +85,16 @@ export function PrivacyPage() {
                 We record aggregate listing view counts and WhatsApp button clicks without
                 identifying individual visitors.
               </p>
-              <h2 className="text-lg font-bold text-forest pt-2">3. Contact</h2>
+              <h2 className="text-lg font-bold text-forest pt-2">
+                3. &ldquo;Notify Me&rdquo; Form
+              </h2>
+              <p>
+                If you fill in this form, we store your name, WhatsApp number, and the details you
+                write (budget, area, notes) to contact you about suitable properties. This data is
+                visible only to the site owner, is never sold or shared with third parties, and can
+                be deleted at any time on request.
+              </p>
+              <h2 className="text-lg font-bold text-forest pt-2">4. Contact</h2>
               <p>
                 For privacy inquiries, please contact {siteSettings.email} or visit{' '}
                 {siteSettings.office_address}.

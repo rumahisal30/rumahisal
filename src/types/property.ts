@@ -175,3 +175,23 @@ export const INDONESIAN_PROVINCES: string[] = [
   'Sulawesi Selatan',
   'Kepulauan Riau',
 ];
+
+export type LeadStatus = 'baru' | 'dihubungi' | 'selesai';
+export type LeadSource = 'kabari' | 'kuis';
+
+/** Calon pembeli dari formulir "Kabari aku kalau ada rumah yang cocok". */
+export interface Lead {
+  id: string;
+  created_at: string;
+  name: string;
+  /** Nomor WhatsApp, sudah dinormalisasi (62...) */
+  whatsapp: string;
+  budget: string;
+  area: string;
+  note: string;
+  source: LeadSource;
+  listing_slug: string;
+  status: LeadStatus;
+}
+
+export type LeadInput = Pick<Lead, 'name' | 'whatsapp' | 'budget' | 'area' | 'note' | 'source' | 'listing_slug'>;

@@ -6,6 +6,7 @@ import { useApp } from '../context/AppContext';
 import { fetchPublishedListings, trackWhatsAppClick } from '../services/propertyService';
 import { Listing, ListingType, PROPERTY_TYPES, PropertyType } from '../types/property';
 import { BRAND } from '../data/brand';
+import { LeadForm } from '../components/LeadForm';
 import { formatIDRCompact, normalizeWhatsAppNumber } from '../utils/formatters';
 import { applySeoMetadata } from '../utils/seo';
 
@@ -417,6 +418,21 @@ export function HomePage() {
           {latestListings.map((item) => (
             <PropertyCard key={item.id} listing={item} />
           ))}
+        </div>
+      </section>
+
+      {/* Kabari aku kalau ada rumah yang cocok */}
+      <section id="kabari" className="bg-[#E3EAD9] py-16 sm:py-24 scroll-mt-4">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] text-forest leading-[1.1] tracking-tight">
+            Belum nemu yang cocok? Biar aku kabari.
+          </h2>
+          <p className="mt-3 text-slate-700 text-lg">
+            Tinggalkan nomor WhatsApp-mu dan sedikit cerita soal rumah yang kamu cari. Kalau ada yang masuk, aku kabari duluan.
+          </p>
+          <div className="mt-8 bg-cream rounded-[28px] p-6 sm:p-9 shadow-[0_10px_36px_rgba(31,58,46,.08)]">
+            <LeadForm />
+          </div>
         </div>
       </section>
 
