@@ -159,6 +159,7 @@ export function HomePage() {
                   <img
                     src={BRAND.photo}
                     alt={`${BRAND.name}, pemilik rumahisal.com`}
+                    fetchPriority="high"
                     onError={() => setPhotoOk(false)}
                     className="w-full h-full object-cover object-[50%_20%]"
                   />
