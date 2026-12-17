@@ -148,3 +148,19 @@
 @media (prefers-reduced-motion: reduce) {
   .stage-in, .stage-out { animation-duration: 0.01s; }
 }
+
+/* Kursor mesin ketik di judul hero */
+@keyframes type-blink { 50% { opacity: 0; } }
+.type-caret {
+  display: inline-block;
+  width: 0.06em;
+  min-width: 3px;
+  height: 0.88em;
+  margin-left: 0.06em;
+  vertical-align: -0.06em;
+  background: currentColor;
+  animation: type-blink 1s steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .type-caret { display: none; }
+}

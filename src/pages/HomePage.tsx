@@ -7,6 +7,7 @@ import { fetchPublishedListings, trackWhatsAppClick } from '../services/property
 import { Listing, ListingType, PROPERTY_TYPES, PropertyType } from '../types/property';
 import { BRAND } from '../data/brand';
 import { LeadForm } from '../components/LeadForm';
+import { TypedHeadline } from '../components/TypedHeadline';
 import { formatIDRCompact, normalizeWhatsAppNumber } from '../utils/formatters';
 import { applySeoMetadata } from '../utils/seo';
 
@@ -129,11 +130,7 @@ export function HomePage() {
               <span className="self-start bg-[#E3EAD9] text-forest px-4 py-2 rounded-full text-[13px] font-semibold">
                 {BRAND.badge}
               </span>
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl text-forest leading-[1.02] tracking-tight">
-                {BRAND.headline}
-                <br />
-                {BRAND.headlineLead} <span className="italic text-clay">{BRAND.headlineAccent}</span>
-              </h1>
+              <TypedHeadline />
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-lg">{BRAND.intro}</p>
               <div className="flex flex-wrap gap-3">
                 <a

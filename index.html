@@ -48,18 +48,98 @@
     })(window,document,'script','dataLayer','GTM-WXXJJBDD');
     </script>
     <!-- End Google Tag Manager -->
+    <style>
+      /* Pembuka: rumah tergambar sendiri, pintunya terbuka begitu situs siap. Murni CSS supaya muncul seketika. */
+      #rn-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#f6f0e4;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,transform .45s ease}
+      #rn-loader.show{opacity:1;visibility:visible;pointer-events:auto;cursor:pointer}
+      #rn-loader.leave{opacity:0;transform:scale(1.04);pointer-events:none}
+      #rn-loader .rn-house{width:min(60vw,220px);height:auto;overflow:visible}
+      #rn-loader .rn-s{stroke-dasharray:1;stroke-dashoffset:1;animation:rn-draw .7s ease forwards;animation-delay:var(--d,0s)}
+      #rn-loader .rn-glow{opacity:0;transition:opacity .3s ease}
+      #rn-loader .rn-door{opacity:0;animation:rn-pop .4s ease 1.1s forwards;transform-box:fill-box;transform-origin:left center;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+      #rn-loader.open .rn-s{animation:none;stroke-dashoffset:0}
+      #rn-loader.open .rn-glow{opacity:1}
+      #rn-loader.open .rn-door{animation:none;opacity:1;transform:scaleX(.12) skewY(-8deg)}
+      #rn-loader .rn-text{margin:0;font-family:Fraunces,Georgia,serif;font-size:20px;color:#1f3d2b;text-align:center}
+      #rn-loader .rn-skip{position:absolute;bottom:28px;border:0;background:none;font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif;color:#1f3d2b99;opacity:0;animation:rn-pop .5s ease 1.2s forwards;cursor:pointer}
+      @keyframes rn-draw{to{stroke-dashoffset:0}}
+      @keyframes rn-pop{to{opacity:1}}
+      @media (prefers-reduced-motion:reduce){
+        #rn-loader .rn-s{animation:none;stroke-dashoffset:0}
+        #rn-loader .rn-door{animation:none;opacity:1;transition:none}
+        #rn-loader.open .rn-door{transform:none}
+        #rn-loader.leave{transform:none}
+      }
+    </style>
   </head>
   <body class="bg-cream text-slate-900 antialiased selection:bg-orange-100 selection:text-orange-900">
-  <!-- Google Tag Manager (noscript) -->
-  <noscript>
-    <iframe
-      src="https://www.googletagmanager.com/ns.html?id=GTM-WXXJJBDD"
-      height="0"
-      width="0"
-      style="display:none;visibility:hidden"
-    ></iframe>
-  </noscript>
-  <!-- End Google Tag Manager (noscript) -->
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-WXXJJBDD"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+      ></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="rn-loader" aria-hidden="true">
+      <svg class="rn-house" viewBox="0 0 200 160" fill="none" stroke="#1f3d2b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path class="rn-s" pathLength="1" style="--d:0s" d="M12 142H188" />
+        <path class="rn-s" pathLength="1" style="--d:.15s" d="M40 142V82H160V142" />
+        <path class="rn-s" pathLength="1" style="--d:.4s" d="M26 86L100 28L174 86" />
+        <path class="rn-s" pathLength="1" style="--d:.7s" d="M134 56V34H150V70" />
+        <path class="rn-s" pathLength="1" style="--d:.85s" d="M54 98H82V122H54ZM68 98V122M54 110H82" />
+        <path class="rn-s" pathLength="1" style="--d:.95s" d="M118 98H146V122H118ZM132 98V122M118 110H146" />
+        <rect class="rn-glow" x="90" y="100" width="20" height="42" fill="#f2b84b" stroke="none" />
+        <rect class="rn-door" x="90" y="100" width="20" height="42" fill="#b5532f" stroke="#b5532f" />
+      </svg>
+      <p class="rn-text">Isal lagi nyiapin rumahnya...</p>
+      <button type="button" class="rn-skip">Ketuk untuk lewati</button>
+    </div>
+    <script>
+      (function () {
+        var el = document.getElementById('rn-loader');
+        if (!el) return;
+        var force = /[?&]intro=1(&|$)/.test(location.search); // ?intro=1 untuk mencoba animasinya kapan saja
+        var seen = false;
+        try { seen = sessionStorage.getItem('rn-seen') === '1'; } catch (e) {}
+        function done() { window.__rnDone = true; window.dispatchEvent(new Event('rn-done')); }
+        if (seen && !force) { el.remove(); done(); return; } // cukup sekali per sesi
+
+        var shown = false, finished = false, startedAt = Date.now();
+        function remove() {
+          clearTimeout(showTimer);
+          el.remove();
+          try { sessionStorage.setItem('rn-seen', '1'); } catch (e) {}
+          done();
+        }
+        function show() { shown = true; el.classList.add('show'); }
+        // Baru tampil kalau situs belum siap setelah 350 ms: situs cepat = tidak ada jeda palsu sama sekali
+        var showTimer = setTimeout(function () { if (!finished) show(); }, force ? 0 : 350);
+
+        function finish() {
+          if (finished) return;
+          finished = true;
+          clearTimeout(showTimer);
+          if (!shown) { remove(); return; }
+          el.classList.add('open');
+          setTimeout(function () {
+            el.classList.add('leave');
+            setTimeout(remove, 450);
+          }, 800);
+        }
+        // Dipanggil main.tsx setelah situs benar-benar tampil. Mode ?intro=1 menahan minimal 2,6 detik agar utuh terlihat.
+        window.__rnReady = function () {
+          var wait = force ? Math.max(0, 2600 - (Date.now() - startedAt)) : 0;
+          setTimeout(finish, wait);
+        };
+        function skip() { finished = true; remove(); }
+        el.addEventListener('click', skip);
+        addEventListener('keydown', function (e) { if (e.key === 'Escape' && shown) skip(); });
+        setTimeout(function () { if (!finished) skip(); }, 8000); // pengaman: tidak pernah menahan lebih dari 8 detik
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
