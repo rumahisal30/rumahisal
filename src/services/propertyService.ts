@@ -121,6 +121,16 @@ export async function fetchSimilarListings(listing: Listing): Promise<Listing[]>
 }
 
 export async function trackListingView(slug: string): Promise<void> {
+  // Browser otomatis (Selenium, Puppeteer, dll.) tidak dihitung
+  if (typeof navigator !== 'undefined' && navigator.webdriver) return;
+  // Satu kali per tab per listing per hari; penyaringan per IP dilakukan di database
+  const key = `rumahisal:view:${slug}:${new Date().toISOString().slice(0, 10)}`;
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+  } catch {
+    /* sessionStorage tidak tersedia: lanjut saja, database yang menyaring */
+  }
   if (supabase && isSupabaseConfigured) {
     await supabase.rpc('increment_listing_view', { p_slug: slug });
     return;

@@ -41,7 +41,9 @@ export function PrivacyPage() {
               </h2>
               <p>
                 Kami mencatat jumlah kunjungan halaman properti dan klik tombol WhatsApp secara
-                agregat tanpa mengumpulkan identitas pribadi pengunjung.
+                agregat tanpa mengumpulkan identitas pribadi pengunjung. Agar satu pengunjung tidak
+                dihitung berkali-kali, kami menyimpan sidik satu arah (hash) dari kombinasi alamat IP
+                dan jenis browser selama maksimal 2 hari. Alamat IP aslinya tidak disimpan.
               </p>
               <h2 className="text-lg font-bold text-forest pt-2">
                 3. Komunikasi Melalui WhatsApp & Telepon
@@ -83,7 +85,9 @@ export function PrivacyPage() {
               </h2>
               <p>
                 We record aggregate listing view counts and WhatsApp button clicks without
-                identifying individual visitors.
+                identifying individual visitors. To avoid counting one visitor repeatedly, we keep
+                a one-way hash of the IP address and browser type for at most 2 days. The raw IP
+                address is not stored.
               </p>
               <h2 className="text-lg font-bold text-forest pt-2">
                 3. &ldquo;Notify Me&rdquo; Form

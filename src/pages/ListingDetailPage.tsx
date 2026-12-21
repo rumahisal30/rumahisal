@@ -52,6 +52,7 @@ export function ListingDetailPage() {
   useEffect(() => {
     if (!slug) return;
     let active = true;
+    let viewTimer: ReturnType<typeof setTimeout> | undefined;
     setLoading(true);
     setActivePhotoIndex(0);
 
@@ -60,7 +61,10 @@ export function ListingDetailPage() {
         if (!active) return;
         setListing(found);
         if (found) {
-          void trackListingView(found.slug);
+          // Dihitung sebagai kunjungan hanya kalau pengunjung bertahan 3 detik dan tab-nya terlihat
+          viewTimer = setTimeout(() => {
+            if (active && document.visibilityState === 'visible') void trackListingView(found.slug);
+          }, 3000);
           const related = await fetchSimilarListings(found);
           if (active) setSimilar(related);
         }
@@ -74,6 +78,7 @@ export function ListingDetailPage() {
 
     return () => {
       active = false;
+      if (viewTimer) clearTimeout(viewTimer);
     };
   }, [slug]);
 
