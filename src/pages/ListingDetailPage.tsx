@@ -29,6 +29,7 @@ import {
 import { Listing } from '../types/property';
 import {
   extractYouTubeEmbedUrl,
+  formatFacing,
   formatFurnishing,
   formatIDRCompact,
   formatIDRFull,
@@ -262,6 +263,8 @@ export function ListingDetailPage() {
     { label: t.detail.carport, value: listing.carport > 0 ? `${listing.carport}` : '-' },
     { label: t.detail.certificate, value: listing.certificate },
     { label: t.detail.furnishing, value: formatFurnishing(listing.furnishing, lang) },
+    // Arah hadap hanya tampil kalau admin mengisinya
+    ...(listing.facing ? [{ label: t.detail.facing, value: formatFacing(listing.facing, lang) }] : []),
   ];
 
   return (

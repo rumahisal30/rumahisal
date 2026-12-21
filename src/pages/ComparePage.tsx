@@ -41,6 +41,7 @@ export function ComparePage() {
     { label: 'Kamar mandi', get: (l) => l.bathrooms },
     { label: 'Sertifikat', get: (l) => l.certificate },
     { label: 'Furnitur', get: (l) => formatFurnishing(l.furnishing, 'id') },
+    { label: 'Arah hadap', get: (l) => l.facing || '-' },
     { label: 'Fasilitas', get: (l) => l.facilities.join(', ') || '-' },
     { label: `Kata ${BRAND.name}`, get: (l) => (l.isal_notes?.verdict ? <i>&ldquo;{l.isal_notes.verdict}&rdquo;</i> : '-') },
     { label: 'Yang aku suka', get: (l) => l.isal_notes?.good?.join('; ') || '-' },

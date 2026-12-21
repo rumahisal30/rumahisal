@@ -22,6 +22,8 @@ import {
 } from '../services/propertyService';
 import {
   CERTIFICATE_TYPES,
+  FACING_DIRECTIONS,
+  FacingDirection,
   CertificateType,
   FACILITIES_OPTIONS,
   FurnishingType,
@@ -97,6 +99,7 @@ export function AdminListingForm({
   const [certificate, setCertificate] = useState<CertificateType>(
     initialListing?.certificate || 'SHM'
   );
+  const [facing, setFacing] = useState<FacingDirection | ''>(initialListing?.facing || '');
   const [furnishing, setFurnishing] = useState<FurnishingType>(
     initialListing?.furnishing || 'unfurnished'
   );
@@ -241,6 +244,7 @@ export function AdminListingForm({
       carport: Math.max(0, Number(carport) || 0),
       certificate,
       furnishing,
+      facing,
       facilities,
       photos,
       youtube_url: youtubeUrl.trim(),
@@ -619,6 +623,26 @@ export function AdminListingForm({
               <option value="semi">Semi Furnished</option>
               <option value="full">Full Furnished</option>
             </select>
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+              Arah Hadap (Opsional)
+            </label>
+            <select
+              value={facing}
+              onChange={(e) => setFacing(e.target.value as FacingDirection | '')}
+              className="w-full min-h-[44px] px-3 text-sm border border-slate-200 rounded-lg bg-white"
+            >
+              <option value="">Tidak diisi</option>
+              {FACING_DIRECTIONS.map((dir) => (
+                <option key={dir} value={dir}>
+                  {dir}
+                </option>
+              ))}
+            </select>
+            <p className="mt-1 text-[11px] text-slate-500">
+              Arah depan rumah menghadap, bukan arah matahari. Cek lewat kompas di HP dari depan pintu.
+            </p>
           </div>
         </div>
 

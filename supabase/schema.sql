@@ -78,6 +78,7 @@ CREATE TABLE IF NOT EXISTS public.listings (
   carport INTEGER NOT NULL DEFAULT 0 CHECK (carport >= 0),
   certificate TEXT NOT NULL DEFAULT 'SHM' CHECK (certificate IN ('SHM', 'HGB', 'Strata', 'Lainnya')),
   furnishing TEXT NOT NULL DEFAULT 'unfurnished' CHECK (furnishing IN ('unfurnished', 'semi', 'full')),
+  facing TEXT NOT NULL DEFAULT '' CHECK (facing IN ('', 'Utara', 'Timur Laut', 'Timur', 'Tenggara', 'Selatan', 'Barat Daya', 'Barat', 'Barat Laut')),
   facilities TEXT[] NOT NULL DEFAULT '{}',
   photos TEXT[] NOT NULL DEFAULT '{}',
   youtube_url TEXT DEFAULT '',

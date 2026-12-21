@@ -1,4 +1,4 @@
-import { FurnishingType, RentPeriod } from '../types/property';
+import { FacingDirection, FurnishingType, RentPeriod } from '../types/property';
 
 export function formatIDRCompact(amount: number, rentPeriod?: RentPeriod | null): string {
   if (!Number.isFinite(amount) || amount <= 0) return 'Hubungi Kami';
@@ -48,6 +48,22 @@ export function deslugifyCity(slug: string): string {
     .filter(Boolean)
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
+}
+
+const FACING_EN: Record<FacingDirection, string> = {
+  Utara: 'North',
+  'Timur Laut': 'Northeast',
+  Timur: 'East',
+  Tenggara: 'Southeast',
+  Selatan: 'South',
+  'Barat Daya': 'Southwest',
+  Barat: 'West',
+  'Barat Laut': 'Northwest',
+};
+
+/** Arah hadap dalam bahasa yang dipilih. Nilai tersimpan selalu bahasa Indonesia. */
+export function formatFacing(facing: FacingDirection, lang: 'id' | 'en' = 'id'): string {
+  return lang === 'en' ? FACING_EN[facing] ?? facing : facing;
 }
 
 export function formatFurnishing(furnishing: FurnishingType, lang: 'id' | 'en' = 'id'): string {

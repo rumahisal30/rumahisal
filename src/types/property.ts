@@ -84,6 +84,8 @@ export interface Listing {
   carport: number;
   certificate: CertificateType;
   furnishing: FurnishingType;
+  /** Arah hadap bangunan (arah depan rumah menghadap). Kosong = tidak diisi. */
+  facing?: FacingDirection | '';
   facilities: string[];
   photos: string[];
   youtube_url: string;
@@ -137,6 +139,27 @@ export const PROPERTY_TYPES: PropertyType[] = [
   'Kost',
   'Gudang',
   'Villa',
+];
+
+export type FacingDirection =
+  | 'Utara'
+  | 'Timur Laut'
+  | 'Timur'
+  | 'Tenggara'
+  | 'Selatan'
+  | 'Barat Daya'
+  | 'Barat'
+  | 'Barat Laut';
+
+export const FACING_DIRECTIONS: FacingDirection[] = [
+  'Utara',
+  'Timur Laut',
+  'Timur',
+  'Tenggara',
+  'Selatan',
+  'Barat Daya',
+  'Barat',
+  'Barat Laut',
 ];
 
 export const CERTIFICATE_TYPES: CertificateType[] = [

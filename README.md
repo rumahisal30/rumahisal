@@ -17,7 +17,7 @@ Website listing properti (React + Vite + Express + Supabase). Listing dikelola o
 
 ### Database yang sudah berjalan
 
-Kalau database sudah dibuat dari `schema.sql` versi lama, jalankan file di `supabase/migrations/` berurutan (001, 002, lalu 003) di SQL Editor **sebelum** men-deploy kode baru. Keduanya aman dijalankan ulang. Tanpa itu, menyimpan listing dari admin akan gagal karena kolom `isal_notes`, `staging_scenes`, dan tabel `leads` belum ada. Project baru cukup `schema.sql`.
+Kalau database sudah dibuat dari `schema.sql` versi lama, jalankan file di `supabase/migrations/` berurutan (001, 002, 003, lalu 004) di SQL Editor **sebelum** men-deploy kode baru. Semuanya aman dijalankan ulang. Tanpa itu, menyimpan listing dari admin akan gagal karena kolom `isal_notes`, `staging_scenes`, `facing`, dan tabel `leads` belum ada. Project baru cukup `schema.sql`.
 
 ## Mengisi konten per listing (admin)
 
