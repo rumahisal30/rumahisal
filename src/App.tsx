@@ -16,9 +16,10 @@ import { ComparePage } from './pages/ComparePage';
 import { PrivacyPage } from './pages/PrivacyPage';
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    // Link ber-hash (mis. /#cerita) digulirkan oleh halaman tujuannya
+    if (!hash) window.scrollTo(0, 0);
   }, [pathname]);
   return null;
 }

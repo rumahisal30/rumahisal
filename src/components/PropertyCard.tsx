@@ -33,7 +33,7 @@ export function PropertyCard({ listing, layout = 'grid' }: PropertyCardProps) {
 
   return (
     <article
-      className={`group bg-white border border-slate-200 rounded-xl overflow-hidden transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+      className={`group bg-white border border-slate-200 rounded-xl overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-lg active:-translate-y-1 ${
         layout === 'list' ? 'flex flex-col sm:flex-row' : 'flex flex-col'
       }`}
     >
@@ -51,7 +51,7 @@ export function PropertyCard({ listing, layout = 'grid' }: PropertyCardProps) {
               loading="lazy"
               referrerPolicy="no-referrer"
               onError={() => setImgError(true)}
-              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06] group-active:scale-[1.06]"
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 text-slate-400 p-4 text-center">

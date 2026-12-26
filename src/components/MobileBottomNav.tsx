@@ -5,7 +5,7 @@ import { normalizeWhatsAppNumber } from '../utils/formatters';
 
 export function MobileBottomNav() {
   const location = useLocation();
-  const { t, favorites, siteSettings } = useApp();
+  const { t, favorites, siteSettings, lang } = useApp();
 
   // Hide on detail page (replaced by sticky WhatsApp/Call bar) and admin routes
   if (
@@ -24,6 +24,10 @@ export function MobileBottomNav() {
 
   const whatsappHref = `https://wa.me/${normalizeWhatsAppNumber(
     siteSettings.whatsapp_number
+  )}?text=${encodeURIComponent(
+    lang === 'id'
+      ? `Halo ${siteSettings.site_name}, saya ingin berkonsultasi mengenai properti.`
+      : `Hello ${siteSettings.site_name}, I would like to inquire about your properties.`
   )}`;
 
   return (
@@ -65,10 +69,11 @@ export function MobileBottomNav() {
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Chat WhatsApp"
         className="flex flex-col items-center justify-center h-full text-[11px] font-medium text-forest"
       >
         <MessageCircle className="w-5 h-5 text-clay" />
-        <span className="mt-0.5">WhatsApp</span>
+        <span className="mt-0.5">Chat</span>
       </a>
     </nav>
   );

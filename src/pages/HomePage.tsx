@@ -1,49 +1,23 @@
-import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, MessageCircle, Search } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { PropertyCard } from '../components/PropertyCard';
 import { useApp } from '../context/AppContext';
 import { fetchPublishedListings, trackWhatsAppClick } from '../services/propertyService';
-import { Listing, ListingType, PROPERTY_TYPES, PropertyType } from '../types/property';
+import { Listing } from '../types/property';
 import { BRAND } from '../data/brand';
+import { Reveal } from '../components/Reveal';
 import { LeadForm } from '../components/LeadForm';
 import { TypedHeadline } from '../components/TypedHeadline';
 import { formatIDRCompact, normalizeWhatsAppNumber } from '../utils/formatters';
 import { applySeoMetadata } from '../utils/seo';
 
-const PRICE_RANGES = [
-  { id: '', labelId: 'Semua Harga', labelEn: 'All Prices', min: '', max: '' },
-  { id: 'under-2b', labelId: '< Rp 2 Miliar', labelEn: '< IDR 2B', min: '', max: '2000000000' },
-  {
-    id: '2b-5b',
-    labelId: 'Rp 2 M – 5 M',
-    labelEn: 'IDR 2B – 5B',
-    min: '2000000000',
-    max: '5000000000',
-  },
-  {
-    id: '5b-10b',
-    labelId: 'Rp 5 M – 10 M',
-    labelEn: 'IDR 5B – 10B',
-    min: '5000000000',
-    max: '10000000000',
-  },
-  { id: 'above-10b', labelId: '> Rp 10 Miliar', labelEn: '> IDR 10B', min: '10000000000', max: '' },
-];
-
 export function HomePage() {
   const { t, lang, siteSettings } = useApp();
-  const navigate = useNavigate();
 
   const [listings, setListings] = useState<Listing[]>([]);
   const [loading, setLoading] = useState(true);
   const [photoOk, setPhotoOk] = useState(true);
-
-  // Hero search state
-  const [listingType, setListingType] = useState<ListingType>('Dijual');
-  const [propertyType, setPropertyType] = useState<PropertyType | ''>('');
-  const [locationQuery, setLocationQuery] = useState('');
-  const [priceRangeId, setPriceRangeId] = useState('');
 
   useEffect(() => {
     applySeoMetadata({
@@ -84,6 +58,12 @@ export function HomePage() {
     };
   }, []);
 
+  // Menu "Cerita Isal" (/#cerita): tunggu listing termuat dulu supaya posisinya tidak bergeser
+  const { hash, key } = useLocation();
+  useEffect(() => {
+    if (!loading && hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash, key, loading]);
+
   // Rumah yang disorot minggu ini: prioritas yang punya Catatan Isal dan ditandai unggulan
   const spotlight =
     listings.find((l) => l.featured && l.isal_notes) ??
@@ -91,18 +71,6 @@ export function HomePage() {
     listings.find((l) => l.featured) ??
     listings[0];
   const latestListings = listings.slice(0, 6);
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const params = new URLSearchParams();
-    params.set('status', listingType);
-    if (propertyType) params.set('tipe', propertyType);
-    if (locationQuery.trim()) params.set('lokasi', locationQuery.trim());
-    const chosenRange = PRICE_RANGES.find((r) => r.id === priceRangeId);
-    if (chosenRange?.min) params.set('hargaMin', chosenRange.min);
-    if (chosenRange?.max) params.set('hargaMax', chosenRange.max);
-    navigate(`/properti?${params.toString()}`);
-  };
 
   const whatsappHref = `https://wa.me/${normalizeWhatsAppNumber(
     siteSettings.whatsapp_number
@@ -122,7 +90,7 @@ export function HomePage() {
 
   return (
     <div className="bg-cream">
-      {/* 1. Hero personal + Search Bar */}
+      {/* 1. Hero personal */}
       <section className="relative bg-cream overflow-hidden">
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pb-20">
           <div className="grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-16 items-center">
@@ -170,128 +138,81 @@ export function HomePage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Search Card */}
-          <form
-            onSubmit={handleSearch}
-            className="mt-10 sm:mt-14 bg-white rounded-2xl p-4 sm:p-5 shadow-lg border border-forest/10 max-w-5xl"
+      {/* Rumah terbaru */}
+      <section id="rumah" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-14 sm:pb-20 scroll-mt-20">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-forest tracking-tight">
+              {t.sections.latestTitle}
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 mt-1">
+              {t.sections.latestSubtitle}
+            </p>
+          </div>
+          <Link
+            to="/properti"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-clay hover:text-clay-dark whitespace-nowrap shrink-0"
           >
-            {/* Segmented Listing Type Tabs */}
-            <div className="inline-flex items-center p-1 bg-slate-100 rounded-lg mb-4">
-              {(['Dijual', 'Disewa'] as ListingType[]).map((type) => (
-                <button
-                  key={type}
-                  type="button"
-                  onClick={() => setListingType(type)}
-                  className={`min-h-[40px] px-5 py-1.5 text-sm font-semibold rounded-md transition-colors ${
-                    listingType === type
-                      ? 'bg-forest text-white shadow-sm'
-                      : 'text-slate-600 hover:text-forest'
-                  }`}
-                >
-                  {type === 'Dijual' ? t.hero.buy : t.hero.rent}
-                </button>
-              ))}
-            </div>
+            <span>{t.sections.viewAll}</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">
-                  {t.hero.propertyType}
-                </label>
-                <select
-                  value={propertyType}
-                  onChange={(e) => setPropertyType(e.target.value as PropertyType | '')}
-                  className="w-full min-h-[46px] px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-forest"
-                >
-                  <option value="">{t.hero.allTypes}</option>
-                  {PROPERTY_TYPES.map((pt) => (
-                    <option key={pt} value={pt}>
-                      {pt}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">
-                  {t.hero.location}
-                </label>
-                <input
-                  type="text"
-                  value={locationQuery}
-                  onChange={(e) => setLocationQuery(e.target.value)}
-                  placeholder={t.hero.locationPlaceholder}
-                  className="w-full min-h-[46px] px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-forest"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-1">
-                  {t.hero.priceRange}
-                </label>
-                <select
-                  value={priceRangeId}
-                  onChange={(e) => setPriceRangeId(e.target.value)}
-                  className="w-full min-h-[46px] px-3 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-forest"
-                >
-                  {PRICE_RANGES.map((range) => (
-                    <option key={range.id} value={range.id}>
-                      {lang === 'id' ? range.labelId : range.labelEn}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="flex items-end">
-                <button
-                  type="submit"
-                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 bg-clay hover:bg-clay-dark text-white text-sm font-bold rounded-lg transition-colors cursor-pointer"
-                >
-                  <Search className="w-4 h-4" />
-                  <span>{t.hero.searchBtn}</span>
-                </button>
-              </div>
-            </div>
-          </form>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {latestListings.map((item) => (
+            <Reveal key={item.id} delay={(latestListings.indexOf(item) % 3) * 100} className="grid">
+              <PropertyCard listing={item} />
+            </Reveal>
+          ))}
         </div>
       </section>
 
       {/* 1b. Kenapa tanpa ribet */}
-      <section id="janji" className="bg-[#E3EAD9] py-16 sm:py-24 scroll-mt-4">
+      <section id="janji" className="bg-[#E3EAD9] py-16 sm:py-24 scroll-mt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
           <h2 className="text-3xl sm:text-4xl lg:text-[44px] text-forest leading-[1.1] tracking-tight mb-10 sm:mb-12">
             {BRAND.promisesTitle}
           </h2>
+          </Reveal>
           <div className="grid md:grid-cols-3 gap-5 sm:gap-6">
             {BRAND.promises.map((item, i) => (
-              <div key={item.title} className="bg-cream rounded-3xl p-7 sm:p-8">
+              <Reveal key={item.title} delay={i * 100} className="grid">
+              <div className="bg-cream rounded-3xl p-7 sm:p-8">
                 <div className="font-display text-4xl text-clay">{String(i + 1).padStart(2, '0')}</div>
                 <h3 className="mt-4 mb-2 font-display text-[22px] font-semibold text-forest">{item.title}</h3>
                 <p className="text-slate-700 leading-relaxed">{item.body}</p>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* 1c. Kenapa tanya & survey bareng, dan cara kerjanya */}
-      <section id="cara-kerja" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-4">
+      <section id="cara-kerja" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-20">
+        <Reveal>
         <div className="max-w-2xl">
           <h2 className="text-3xl sm:text-4xl lg:text-[44px] text-forest leading-[1.1] tracking-tight">
             {BRAND.reasonsTitle}
           </h2>
           <p className="mt-3 text-slate-700">{BRAND.reasonsIntro}</p>
         </div>
+        </Reveal>
         <div className="mt-8 grid sm:grid-cols-2 gap-5">
-          {BRAND.reasons.map(({ icon: Icon, title, body }) => (
-            <div key={title} className="rounded-3xl bg-white border border-forest/10 p-6 sm:p-7">
+          {BRAND.reasons.map(({ icon: Icon, title, body }, i) => (
+            <Reveal key={title} delay={(i % 2) * 100} className="grid">
+            <div className="rounded-3xl bg-white border border-forest/10 p-6 sm:p-7">
               <span className="inline-flex w-10 h-10 items-center justify-center rounded-full bg-clay/10 text-clay">
                 <Icon className="w-5 h-5" />
               </span>
               <h3 className="mt-4 font-display text-xl text-forest">{title}</h3>
               <p className="mt-2 text-sm sm:text-base text-slate-700 leading-relaxed">{body}</p>
             </div>
+            </Reveal>
           ))}
         </div>
         <ol className="mt-10 grid sm:grid-cols-3 gap-6">
@@ -309,7 +230,7 @@ export function HomePage() {
 
       {/* 2. Pilihan Isal minggu ini */}
       {!loading && spotlight && (
-        <section id="pilihan" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-4">
+        <section id="pilihan" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-20">
           <div className="flex items-end justify-between gap-4 mb-8 sm:mb-10">
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] text-forest leading-[1.1] tracking-tight">
               Pilihan {BRAND.name} minggu ini
@@ -318,6 +239,7 @@ export function HomePage() {
               Lihat semua rumah
             </Link>
           </div>
+          <Reveal>
           <div className="grid md:grid-cols-2 bg-white rounded-[28px] overflow-hidden shadow-[0_10px_36px_rgba(31,58,46,.08)]">
             <Link to={`/properti/${spotlight.slug}`} className="block bg-[#E3EAD9] min-h-[260px] md:min-h-[380px]">
               {spotlight.photos?.[0] && (
@@ -368,6 +290,7 @@ export function HomePage() {
               </div>
             </div>
           </div>
+          </Reveal>
         </section>
       )}
 
@@ -392,35 +315,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Rumah terbaru */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-forest tracking-tight">
-              {t.sections.latestTitle}
-            </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-1">
-              {t.sections.latestSubtitle}
-            </p>
-          </div>
-          <Link
-            to="/properti"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-clay hover:text-clay-dark whitespace-nowrap shrink-0"
-          >
-            <span>{t.sections.viewAll}</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {latestListings.map((item) => (
-            <PropertyCard key={item.id} listing={item} />
-          ))}
-        </div>
-      </section>
-
       {/* Kabari aku kalau ada rumah yang cocok */}
-      <section id="kabari" className="bg-[#E3EAD9] py-16 sm:py-24 scroll-mt-4">
+      <section id="kabari" className="bg-[#E3EAD9] py-16 sm:py-24 scroll-mt-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl sm:text-4xl lg:text-[44px] text-forest leading-[1.1] tracking-tight">
             Belum nemu yang cocok? Biar aku kabari.
@@ -435,8 +331,9 @@ export function HomePage() {
       </section>
 
       {/* 3. Cerita Isal */}
-      <section id="cerita" className="bg-forest text-cream py-16 sm:py-24 scroll-mt-4">
+      <section id="cerita" className="overflow-hidden bg-forest text-cream py-16 sm:py-24 scroll-mt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-[1fr_1.3fr] gap-10 md:gap-16 items-center">
+          <Reveal from="left">
           <div className="h-80 sm:h-[380px] rounded-[28px] overflow-hidden bg-clay/90 flex items-center justify-center">
             {photoOk ? (
               <img
@@ -449,6 +346,8 @@ export function HomePage() {
               <span className="font-display text-8xl text-cream/90">{BRAND.name[0]}</span>
             )}
           </div>
+          </Reveal>
+          <Reveal from="right" delay={100}>
           <div className="flex flex-col gap-5">
             <span className="text-[13px] font-bold tracking-wider text-clay-light">CERITA {BRAND.name.toUpperCase()}</span>
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] text-cream leading-[1.1] tracking-tight">{BRAND.story.title}</h2>
@@ -463,6 +362,7 @@ export function HomePage() {
               Kenalan lewat WhatsApp
             </a>
           </div>
+          </Reveal>
         </div>
       </section>
 
