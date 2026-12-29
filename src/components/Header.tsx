@@ -12,9 +12,9 @@ export function Header() {
   const [toolsOpen, setToolsOpen] = useState(false);
   const toolsRef = useRef<HTMLDivElement>(null);
   const tools = [
-    { to: '/kuis', label: t.nav.quiz },
-    { to: '/mampu', label: t.nav.afford },
-    { to: '/bandingkan', label: t.nav.compare },
+    { to: '/kuis', label: t.nav.quiz, desc: t.nav.quizDesc },
+    { to: '/mampu', label: t.nav.afford, desc: t.nav.affordDesc },
+    { to: '/bandingkan', label: t.nav.compare, desc: t.nav.compareDesc },
   ];
 
   // Dropdown dan menu seluler tertutup setiap pindah halaman
@@ -106,7 +106,7 @@ export function Header() {
     <header
       className={`${
         isHome ? 'fixed inset-x-0' : 'sticky'
-      } top-0 z-40 h-14 md:h-16 bg-white/95 backdrop-blur-md border-b border-slate-200`}
+      } top-0 z-40 h-14 md:h-16 bg-cream/95 backdrop-blur-md border-b border-slate-200`}
       style={
         isHome
           ? {
@@ -163,7 +163,7 @@ export function Header() {
               <ChevronDown className={`w-4 h-4 transition-transform ${toolsOpen ? 'rotate-180' : ''}`} />
             </button>
             {toolsOpen && (
-              <div id="menu-alat" className="absolute left-0 top-full mt-3 w-56 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg">
+              <div id="menu-alat" className="absolute left-0 top-full mt-3 w-72 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg">
                 {tools.map((x) => (
                   <Link
                     key={x.to}
@@ -171,7 +171,8 @@ export function Header() {
                     onClick={() => setToolsOpen(false)}
                     className="block rounded-lg px-3 py-2.5 text-slate-700 hover:bg-cream hover:text-forest"
                   >
-                    {x.label}
+                    <span className="block text-sm font-semibold text-forest">{x.label}</span>
+                    <span className="block text-xs font-normal text-slate-500 mt-0.5">{x.desc}</span>
                   </Link>
                 ))}
               </div>
@@ -224,27 +225,17 @@ export function Header() {
             {t.nav.listings}
           </Link>
           <p className="px-3 pt-2 text-xs font-semibold text-slate-500">{t.nav.tools}</p>
-          <Link
-            to="/kuis"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center min-h-[44px] pl-6 pr-3 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50"
-          >
-            {t.nav.quiz}
-          </Link>
-          <Link
-            to="/mampu"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center min-h-[44px] pl-6 pr-3 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50"
-          >
-            {t.nav.afford}
-          </Link>
-          <Link
-            to="/bandingkan"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center min-h-[44px] pl-6 pr-3 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-50"
-          >
-            {t.nav.compare}
-          </Link>
+          {tools.map((x) => (
+            <Link
+              key={x.to}
+              to={x.to}
+              onClick={() => setMobileMenuOpen(false)}
+              className="block pl-6 pr-3 py-2 rounded-lg hover:bg-slate-50"
+            >
+              <span className="block text-sm font-medium text-slate-800">{x.label}</span>
+              <span className="block text-xs text-slate-500 mt-0.5">{x.desc}</span>
+            </Link>
+          ))}
           <Link
             to="/survey"
             onClick={() => setMobileMenuOpen(false)}

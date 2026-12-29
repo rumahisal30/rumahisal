@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { MobileBottomNav } from './components/MobileBottomNav';
+import { ScrollTopButton } from './components/ScrollTopButton';
 import { AppProvider } from './context/AppContext';
 import { AdminPage } from './pages/AdminPage';
 import { FavoritesPage } from './pages/FavoritesPage';
@@ -71,6 +72,7 @@ export default function App() {
           </main>
           <Footer />
           <MobileBottomNav />
+          <ScrollTopButton />
         </div>
       </BrowserRouter>
     </AppProvider>

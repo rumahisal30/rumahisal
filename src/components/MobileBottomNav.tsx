@@ -33,7 +33,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Navigasi seluler"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-4 items-center"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-cream/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-4 items-center"
     >
       <Link
         to="/"

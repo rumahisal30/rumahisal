@@ -143,6 +143,7 @@ export function HomePage() {
 
       {/* Rumah terbaru */}
       <section id="rumah" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-14 sm:pb-20 scroll-mt-20">
+        <Reveal>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-forest tracking-tight">
@@ -160,6 +161,7 @@ export function HomePage() {
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {latestListings.map((item) => (
@@ -216,13 +218,15 @@ export function HomePage() {
           ))}
         </div>
         <ol className="mt-10 grid sm:grid-cols-3 gap-6">
-          {BRAND.steps.map((st) => (
-            <li key={st.n} className="flex gap-4">
-              <span className="font-display text-4xl text-clay leading-none">{st.n}</span>
-              <div>
-                <p className="font-bold text-forest">{st.title}</p>
-                <p className="text-sm text-slate-700 mt-1">{st.body}</p>
-              </div>
+          {BRAND.steps.map((st, i) => (
+            <li key={st.n}>
+              <Reveal delay={i * 100} className="flex gap-4">
+                <span className="font-display text-4xl text-clay leading-none">{st.n}</span>
+                <div>
+                  <p className="font-bold text-forest">{st.title}</p>
+                  <p className="text-sm text-slate-700 mt-1">{st.body}</p>
+                </div>
+              </Reveal>
             </li>
           ))}
         </ol>
@@ -231,6 +235,7 @@ export function HomePage() {
       {/* 2. Pilihan Isal minggu ini */}
       {!loading && spotlight && (
         <section id="pilihan" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-20">
+          <Reveal>
           <div className="flex items-end justify-between gap-4 mb-8 sm:mb-10">
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] text-forest leading-[1.1] tracking-tight">
               Pilihan {BRAND.name} minggu ini
@@ -239,6 +244,7 @@ export function HomePage() {
               Lihat semua rumah
             </Link>
           </div>
+          </Reveal>
           <Reveal>
           <div className="grid md:grid-cols-2 bg-white rounded-[28px] overflow-hidden shadow-[0_10px_36px_rgba(31,58,46,.08)]">
             <Link to={`/properti/${spotlight.slug}`} className="block bg-[#E3EAD9] min-h-[260px] md:min-h-[380px]">
@@ -297,19 +303,23 @@ export function HomePage() {
       {/* 1c. Alat bantu dari Isal */}
       <section className="bg-forest/[0.04] border-y border-forest/10 py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl text-forest">Alat bantu dari {BRAND.name}</h2>
+          <Reveal>
+            <h2 className="text-2xl sm:text-3xl text-forest">Alat bantu dari {BRAND.name}</h2>
+          </Reveal>
           <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               { to: '/kuis', t: 'Kuis rumah cocok', d: '5 pertanyaan, 3 pilihan yang masuk akal.' },
               { to: '/mampu', t: 'Mampu nggak?', d: 'Cek rumah mana yang masuk kantong.' },
               { to: '/bandingkan', t: 'Bandingkan rumah', d: 'Sampai 3 rumah, plus catatan jujur.' },
               { to: '/survey', t: 'Survey bareng', d: 'Pilih jadwal, aku temenin.' },
-            ].map((x) => (
-              <Link key={x.to} to={x.to} className="rounded-2xl bg-white border border-forest/10 p-5 hover:border-clay transition-colors">
-                <p className="font-display text-xl text-forest">{x.t}</p>
-                <p className="mt-1 text-sm text-slate-700">{x.d}</p>
-                <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-clay">Coba <ArrowRight className="w-4 h-4" /></span>
-              </Link>
+            ].map((x, i) => (
+              <Reveal key={x.to} delay={i * 100} className="grid">
+                <Link to={x.to} className="rounded-2xl bg-white border border-forest/10 p-5 hover:border-clay transition-colors">
+                  <p className="font-display text-xl text-forest">{x.t}</p>
+                  <p className="mt-1 text-sm text-slate-700">{x.d}</p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-clay">Coba <ArrowRight className="w-4 h-4" /></span>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -318,15 +328,19 @@ export function HomePage() {
       {/* Kabari aku kalau ada rumah yang cocok */}
       <section id="kabari" className="bg-[#E3EAD9] py-16 sm:py-24 scroll-mt-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl sm:text-4xl lg:text-[44px] text-forest leading-[1.1] tracking-tight">
-            Belum nemu yang cocok? Biar aku kabari.
-          </h2>
-          <p className="mt-3 text-slate-700 text-lg">
-            Tinggalkan nomor WhatsApp-mu dan sedikit cerita soal rumah yang kamu cari. Kalau ada yang masuk, aku kabari duluan.
-          </p>
-          <div className="mt-8 bg-cream rounded-[28px] p-6 sm:p-9 shadow-[0_10px_36px_rgba(31,58,46,.08)]">
-            <LeadForm />
-          </div>
+          <Reveal>
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] text-forest leading-[1.1] tracking-tight">
+              Belum nemu yang cocok? Biar aku kabari.
+            </h2>
+            <p className="mt-3 text-slate-700 text-lg">
+              Tinggalkan nomor WhatsApp-mu dan sedikit cerita soal rumah yang kamu cari. Kalau ada yang masuk, aku kabari duluan.
+            </p>
+          </Reveal>
+          <Reveal delay={120}>
+            <div className="mt-8 bg-cream rounded-[28px] p-6 sm:p-9 shadow-[0_10px_36px_rgba(31,58,46,.08)]">
+              <LeadForm />
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -368,6 +382,7 @@ export function HomePage() {
 
       {/* 4. Ajakan akhir */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
+        <Reveal>
         <h2 className="text-4xl sm:text-5xl text-forest leading-[1.1] tracking-tight mb-4">{BRAND.cta.title}</h2>
         <p className="text-lg text-slate-700 mb-8">{BRAND.cta.body}</p>
         <a
@@ -379,6 +394,7 @@ export function HomePage() {
           <MessageCircle className="w-5 h-5" />
           {BRAND.cta.button}
         </a>
+        </Reveal>
       </section>
     </div>
   );

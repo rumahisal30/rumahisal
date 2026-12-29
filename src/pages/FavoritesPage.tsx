@@ -40,7 +40,7 @@ export function FavoritesPage() {
   }, [favorites]);
 
   return (
-    <div className="bg-slate-50 min-h-[calc(100vh-4rem)] py-10">
+    <div className="bg-cream min-h-[calc(100vh-4rem)] py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
           <h1 className="text-2xl sm:text-3xl font-extrabold text-forest tracking-tight">

@@ -15,7 +15,7 @@ export function PrivacyPage() {
   }, [lang, siteSettings.site_name]);
 
   return (
-    <div className="bg-slate-50 min-h-[calc(100vh-4rem)] py-12">
+    <div className="bg-cream min-h-[calc(100vh-4rem)] py-12">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 space-y-6">
           <h1 className="text-2xl sm:text-3xl font-extrabold text-forest">
